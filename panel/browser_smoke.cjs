@@ -6,10 +6,11 @@ const {chromium}=require(process.env.KANUS_PLAYWRIGHT_MODULE||'playwright');
  const fixture=path.join(base,'fixture-'+process.pid+'.json');
  const child=spawn(process.env.KANUS_GO||'go',['test','-run','^TestBrowserFixture$','-v','-timeout=90s','-count=1','.'],{cwd:__dirname,env:{...process.env,KANUS_BROWSER_FIXTURE:fixture}});
  let logs='';child.stdout.on('data',b=>logs+=b);child.stderr.on('data',b=>logs+=b);
- const exited=new Promise(resolve=>child.on('exit',code=>resolve(code)));
+ let childResult=null;
+ const exited=new Promise(resolve=>{child.on('error',error=>{logs+=error.message;childResult=-1;resolve(-1);});child.on('exit',code=>{childResult=code===null?-1:code;resolve(childResult);});});
  let browser;
  try{
-  for(let n=0;n<200&&!fs.existsSync(fixture);n++)await new Promise(r=>setTimeout(r,100));
+  for(let n=0;n<1200&&!fs.existsSync(fixture)&&childResult===null;n++)await new Promise(r=>setTimeout(r,100));
   if(!fs.existsSync(fixture))throw Error('Browser fixture did not start: '+logs);
   const info=JSON.parse(fs.readFileSync(fixture));
   browser=await chromium.launch({headless:true,executablePath:process.env.KANUS_CHROMIUM||undefined});

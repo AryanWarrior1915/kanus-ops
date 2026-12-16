@@ -155,7 +155,7 @@
       "panel/README_TR.md": "8581bea4b8f5325494745eef1df128087219a696912633c4d128cf85920a1650",
       "panel/app.js": "c38a0e4b5eb38bd97d53186a16c9c961ada9384f62a6b48dcff0f258096c799e",
       "panel/browser_fixture_test.go": "6683fc73aad359b2bf2738100be6c1398ef0d93794d8f6882d6ef3ec69029f31",
-      "panel/browser_smoke.cjs": "694e66fcfd962c2bf4812e079888e673cdb2a7b14c8a10dc352a51a4bb871751",
+      "panel/browser_smoke.cjs": "b2e84c96aa4d4f6290a90855a42dab06f3fea67cb1038566c9cf7fd1fbbeda88",
       "panel/connections.go": "03d34ee3c77e303010b2563d9efa3e1bbba2c6f1113b415420819956427dced3",
       "panel/go.mod": "1f505a8fb8bf3a3689a129aceb01cf754f03670d7fff4dfc85077f83c6d27702",
       "panel/go.sum": "e30f62f801c346b7d470b2b3d5713474355b9e2b2152edf5108c1c9d0ac3ad92",

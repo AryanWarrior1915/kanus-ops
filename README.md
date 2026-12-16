@@ -1,5 +1,8 @@
 # KAN.US geliştirme deposu
 
+[Sürüm adayları ve indirmeler](https://github.com/AryanWarrior1915/kanus-ops/releases) ·
+[Yayın kapsamı ve doğrulama](release/README_TR.md)
+
 Bu depo KAN.US çalışma kitini, yayımlanmış Cloud/VPS paketlerinden SHA256 ile
 doğrulanarak geri alınan Python kaynaklarını ve çevrimdışı regresyon testlerini
 bir araya getirir. Eski operasyon arşivinin tamamı bu depoya taşınmadı.

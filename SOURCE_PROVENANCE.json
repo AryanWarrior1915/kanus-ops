@@ -119,18 +119,32 @@
   },
   "development_after_import": {
     "base_commit": "aba533c516e6ecc4dad0e2ebc4ae64ebf743b1a4",
-    "change": "Honor explicit image admission denials; record published EXE VCS evidence",
+    "change": "Honor image admission denials, record EXE source evidence, and add verified candidate publication",
     "imported_hashes_are_historical": true,
     "current_changed_files_sha256": {
-      "README.md": "b5198b00389fde82f81e9744ba923b9107ea683a1306d5d8b8c984c9968db78c",
+      "README.md": "4e39228396cf751f1db47be73221f539241f0540418e6ed39f23ec4ee0728483",
       "chatgpt-satis-hazir/imageapi/imageapi.go": "d945d4be61252017ebd629ea3580a89a8a2856aa2c041840daeab8954b9d0e1c",
       "chatgpt-satis-hazir/imageapi/imageapi_test.go": "07c5943ad8f538f93d0f4438ef771a77b2ff6ffce229c5a098a461b45e763577",
       "chatgpt-satis-hazir/imageapi/admission_test.go": "8f734e022ac097c0e7f72467558ece70c633fb1b3d96414df9cd38d4c1178ef1",
       "chatgpt-satis-hazir/docs/IMAGE_ADMISSION_FIX_20261216.md": "5e33d20abd0f492b1131e072b091d4f5b977cb2d41bbe53df273b1b2d54d668c",
-      "chatgpt-satis-hazir/docs/PANEL_SOURCE_AUDIT_20261216.json": "2410a0a874ff2db942b26ee302e115021c9c81d1b7e5d2a7976cb3ac82ee7690"
+      "chatgpt-satis-hazir/docs/PANEL_SOURCE_AUDIT_20261216.json": "2410a0a874ff2db942b26ee302e115021c9c81d1b7e5d2a7976cb3ac82ee7690",
+      ".gitignore": "5a0ba4d70fe740728e6f2050f70ce2ee6d38e8390f83b96a8b2eb87dc4ba6e14",
+      ".github/workflows/pipeline-regression.yml": "21eafb259a96139019c9a85b56ff3dca40e7fc6beac05e980c680500fcfc9ec8",
+      ".github/workflows/release-candidate.yml": "f48feab32887d96809ddb5307a22f91b898ca1736ea8287246f0b2aa191853c7",
+      "release/publish_candidate.py": "6d6db16d79f3f1a574d70d19422731fb6e5c4be1d4ea30d86bc946fd4f725a7d",
+      "release/test_publish_candidate.py": "a04e3da61e9ce1b059315f704ed743dee4e446a66f163e6d2c169b7c03e6ae31",
+      "release/README_TR.md": "42863db4305d509cf82799e0c75416f83ea602a791279aa00b4352837849bd01"
     },
     "cloud_vps_snapshot_changed": false,
     "runtime_policy_changed": false,
     "live_deployment_sent": false
+  },
+  "release_publication_policy": {
+    "channel": "prerelease",
+    "commercial_ready": false,
+    "source_and_binary_checksums_required": true,
+    "exact_main_ci_required": true,
+    "original_product_version": "2026.11.06.12",
+    "live_site_or_runtime_changed": false
   }
 }

@@ -37,3 +37,4 @@ go-build/
 # Verified transport artifact is retrieved separately, never committed.
 /chatgpt-satis-hazir/pipeline/kanus-model-pipeline-linux-amd64
 /chatgpt-satis-hazir/pipeline/.transport-*
+/release-output/

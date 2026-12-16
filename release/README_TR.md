@@ -8,12 +8,17 @@ ikilisinin SHA256'sı sabittir. Kaynak ZIP'i, manifest ve SHA256SUMS eklenir.
 Bu akış yalnız **prerelease / aday** yayımlar; stable veya satışa hazır onayı
 üretmez. Güncel Windows/transport Go kaynakları tam kurtarılmadı. Ödeme,
 webhook, SMTP ve canlı görsel GPU kabulü açık; mevcut manuel Windows ve metin
-model/proje kanıtları önceki testlere aittir. Yeni EXE üretildiği iddia edilmez.
+model/proje kanıtları önceki testlere aittir. Özgün US-panel arşivleri yeni bir
+derleme gibi sunulmaz. `--include-panel`, ayrıca yeni `panel/` kaynaklarından
+Windows/Linux ikilileri ve üçüncü taraf lisanslarını içeren ayrı ZIP üretir.
+Yeni istemcinin kaynak commit'i, ikili hash'leri ve açık kabul durumları
+`source_panel` alanında eski dağıtımlardan ayrı kaydedilir.
 
 Yerelde yalnız paket hazırlamak için temiz, commit edilmiş checkout'ta:
 
 ```sh
 python3 release/publish_candidate.py
+python3 release/publish_candidate.py --include-panel
 python3 -m unittest discover -s release -v
 ```
 

@@ -107,7 +107,58 @@ def verify_checkout(root, source_sha):
     return module.verify(path.parent)
 
 
-def prepare(root, output, source_sha, ci=None):
+def build_source_panel(root, output, source_sha):
+    """Build the new client from this commit; never relabel a legacy binary."""
+    module = root / "panel"
+    binaries = {}
+    build_env = dict(os.environ)
+    build_env.pop("GITHUB_TOKEN", None)
+    build_env.pop("GH_TOKEN", None)
+    for system, filename in (("windows", "KANUS-source-panel-windows-amd64.exe"),
+                             ("linux", "KANUS-source-panel-linux-amd64")):
+        env = dict(build_env, GOOS=system, GOARCH="amd64", CGO_ENABLED="0")
+        flags = "-X main.sourceRevision=" + source_sha
+        if system == "windows":
+            flags += " -H=windowsgui"
+        path = output / filename
+        subprocess.run(["go", "build", "-mod=readonly", "-trimpath", "-ldflags", flags,
+                        "-o", str(path), "."], cwd=module, env=env, check=True)
+        binaries[filename] = path.read_bytes()
+    raw = subprocess.check_output(["go", "list", "-m", "-json", "all"], cwd=module, env=build_env).decode()
+    decoder = json.JSONDecoder()
+    modules = []
+    while raw.strip():
+        item, index = decoder.raw_decode(raw.lstrip())
+        modules.append(item)
+        raw = raw.lstrip()[index:]
+    notices = {}
+    for item in modules:
+        if not item.get("Version"):
+            continue
+        base = pathlib.Path(item["Dir"])
+        licenses = sorted(base.rglob("LICENSE*"))
+        if not licenses:
+            raise ReleaseError("dependency_license_missing")
+        for path in licenses:
+            if path.is_file():
+                name = "LICENSES/" + item["Path"].replace("/", "_") + "/" + path.relative_to(base).as_posix()
+                notices[name] = path.read_bytes()
+    goroot = pathlib.Path(subprocess.check_output(["go", "env", "GOROOT"], cwd=module, env=build_env).decode().strip())
+    notices["LICENSES/Go_LICENSE"] = (goroot / "LICENSE").read_bytes()
+    package = output / ("KANUS-source-panel-" + source_sha[:12] + ".zip")
+    with zipfile.ZipFile(package, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, body in {**binaries, **notices, "OKU_TR.txt": (module / "README_TR.md").read_bytes()}.items():
+            info = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = (0o755 if name in binaries else 0o644) << 16
+            archive.writestr(info, body)
+    return package, {"revision": "commercial-source-rebuild", "source_commit": source_sha,
+                     "source_available": True, "native_windows_gui": "NOT TESTED",
+                     "live_model": "NOT TESTED", "archive": package.name,
+                     "binaries": [{"name": name, "sha256": digest(body)} for name, body in binaries.items()]}
+
+
+def prepare(root, output, source_sha, ci=None, include_panel=False):
     snapshot = verify_checkout(root, source_sha)
     output.mkdir(parents=True, exist_ok=True)
     assets = []
@@ -126,13 +177,18 @@ def prepare(root, output, source_sha, ci=None):
     source = output / ("kanus-ops-source-" + source_sha[:12] + ".zip")
     source.write_bytes(git(root, "archive", "--format=zip", "--prefix=kanus-ops-source/", source_sha))
     assets.append(source)
+    rebuilt = None
+    if include_panel:
+        package, rebuilt = build_source_panel(root, output, source_sha)
+        assets.append(package)
     date = git(root, "show", "-s", "--format=%cs", source_sha).decode().strip()
     tag = "candidate-" + date.replace("-", "") + "-" + source_sha[:12]
     manifest = {
         "schema_version": 1, "channel": "prerelease", "product_version": PRODUCT_VERSION,
         "release_tag": tag, "source_commit": source_sha,
         "cloud_source_sha256": snapshot["cloud_source_sha256"],
-        "desktop_binaries_rebuilt": False, "commercial_ready": False,
+        "desktop_binaries_rebuilt": bool(rebuilt), "original_distributions_rebuilt": False, "commercial_ready": False,
+        "source_panel": rebuilt,
         "full_published_windows_source_recovered": False,
         "acceptance": {"windows": "USER_MANUAL_REPORT_ONLY", "live_model_and_project": "HISTORICAL_PASS",
                        "payment_webhook_smtp": "NOT_VERIFIED", "live_image_gpu": "NOT_TESTED"},
@@ -213,11 +269,17 @@ def publish(api, manifest, assets):
     tag = manifest["release_tag"]
     existing = api.request("GET", "/releases/tags/" + tag)
     body = ("Sürüm adayı; satışa hazır son sürüm onayı değildir.\n\n"
-            "Windows/Linux dağıtımları mevcut 2026.11.06.12 derlemeleridir; yeniden derlenmedi. "
+            "US-panel arşivleri mevcut 2026.11.06.12 derlemeleridir; bu özgün dosyalar yeniden derlenmedi. "
             "Tam Windows Go kaynakları eksik; ödeme/webhook/SMTP ve gerçek görsel GPU kabulü açık.\n\n"
             "Kaynak commit: `" + source_sha + "`. [CI](" + ci["url"] + "). "
             "SHA256SUMS.txt ve RELEASE_MANIFEST.json dosyaları kapsamı ve kimlikleri kaydeder. "
             "Üretim servisi, GPU veya mağaza ayarı değiştirilmedi.")
+    if manifest.get("source_panel"):
+        body += ("\n\n**Yeni kaynak paneli:** `" + manifest["source_panel"]["archive"]
+                 + "`. Bu ZIP'teki Windows/Linux istemcileri bu commit'ten yeni derlendi. "
+                 "Lisans kaydı, metin ekleri, dosya inceleme/uygulama ve HTTP MCP/uygulama profilleri içerir. "
+                 "Windows native birim testleri ve tarayıcı fixture'ları CI kapsamındadır; "
+                 "yeni Windows GUI ve gerçek model/ödeme kabulü henüz doğrulanmadı.")
     if existing and (existing.get("target_commitish") != source_sha or existing.get("prerelease") is not True):
         raise ReleaseError("existing_release_identity_mismatch")
     tag_ref = api.request("GET", "/git/ref/tags/" + tag)
@@ -255,6 +317,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--output", type=pathlib.Path)
+    parser.add_argument("--include-panel", action="store_true")
     args = parser.parse_args()
     root = pathlib.Path(__file__).resolve().parents[1]
     sha = os.environ.get("SOURCE_SHA") or git(root, "rev-parse", "HEAD").decode().strip()
@@ -264,7 +327,7 @@ def main():
             raise ReleaseError("github_release_identity_missing")
         api = GitHub(os.environ["GITHUB_TOKEN"])
         ci = verified_ci(api, sha)
-    manifest, assets = prepare(root, args.output or root / "release-output", sha, ci)
+    manifest, assets = prepare(root, args.output or root / "release-output", sha, ci, args.include_panel)
     print(json.dumps(publish(api, manifest, assets) if api else {
         "prepared": True, "published": False, "channel": "prerelease", "commercial_ready": False,
         "assets": [p.name for p in assets]}, ensure_ascii=False))

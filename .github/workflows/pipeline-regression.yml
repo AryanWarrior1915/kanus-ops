@@ -9,6 +9,8 @@ on:
       - '.github/workflows/pipeline-regression.yml'
       - '.github/workflows/release-candidate.yml'
       - 'release/**'
+      - 'panel/**'
+      - 'web-policies/**'
   pull_request:
     paths:
       - 'chatgpt-satis-hazir/pipeline/**'
@@ -17,12 +19,57 @@ on:
       - '.github/workflows/pipeline-regression.yml'
       - '.github/workflows/release-candidate.yml'
       - 'release/**'
+      - 'panel/**'
+      - 'web-policies/**'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  panel-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: panel
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Native panel, file confinement and Windows DPAPI fixtures
+        working-directory: panel
+        run: go test -timeout=90s -count=1 ./...
+      - name: Vet native panel source
+        working-directory: panel
+        run: go vet ./...
+  panel-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: panel
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Install pinned browser fixture dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kanus-browser" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/kanus-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser license, attachment, review, MCP and truncated-stream fixtures
+        env:
+          KANUS_PLAYWRIGHT_MODULE: ${{ runner.temp }}/kanus-browser/node_modules/playwright
+          KANUS_BROWSER_ARTIFACTS: ${{ runner.temp }}/kanus-browser-evidence
+        run: node panel/browser_smoke.cjs
   offline-regression:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

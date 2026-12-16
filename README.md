@@ -3,6 +3,19 @@
 [Sürüm adayları ve indirmeler](https://github.com/AryanWarrior1915/kanus-ops/releases) ·
 [Yayın kapsamı ve doğrulama](release/README_TR.md)
 
+## Yeni kaynak paneli
+
+[Yeni Windows/Linux istemcisi](panel/README_TR.md) bu depoda tam kaynaklarıyla
+geliştirilir. Lisans kaydı, metin dosyası ekleri, tamamlanmış model akışı sonrası
+dosya inceleme/uygulama ve seçilebilir HTTP MCP/uygulama profilleri içerir.
+Yeni istemci eski EXE'nin birebir kurtarılmış kaynağı gibi sunulmaz. Yayında
+`KANUS-source-panel-<commit>.zip` adıyla eski `US-panel` paketlerinden ayrılır.
+
+Mağazanın eksik [politika metinleri taslakları](web-policies/README_TR.md)
+hazırlandı; mevcut Shopify bağlantısında politika yazma yetkisi bulunmadığından
+yayımlanmadı. Ödeme/webhook/SMTP ve yeni istemcinin gerçek model/Windows GUI
+kabulü, satışa hazır son sürüm olarak işaretlenmeden önce tamamlanmalıdır.
+
 Bu depo KAN.US çalışma kitini, yayımlanmış Cloud/VPS paketlerinden SHA256 ile
 doğrulanarak geri alınan Python kaynaklarını ve çevrimdışı regresyon testlerini
 bir araya getirir. Eski operasyon arşivinin tamamı bu depoya taşınmadı.

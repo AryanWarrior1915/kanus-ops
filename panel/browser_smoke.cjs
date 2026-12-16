@@ -1,0 +1,44 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),{spawn}=require('node:child_process');
+const {chromium}=require(process.env.KANUS_PLAYWRIGHT_MODULE||'playwright');
+(async()=>{
+ const base=process.env.KANUS_BROWSER_ARTIFACTS||path.join(os.tmpdir(),'kanus-browser-smoke');fs.mkdirSync(base,{recursive:true});
+ const fixture=path.join(base,'fixture-'+process.pid+'.json');
+ const child=spawn(process.env.KANUS_GO||'go',['test','-run','^TestBrowserFixture$','-v','-timeout=90s','-count=1','.'],{cwd:__dirname,env:{...process.env,KANUS_BROWSER_FIXTURE:fixture}});
+ let logs='';child.stdout.on('data',b=>logs+=b);child.stderr.on('data',b=>logs+=b);
+ const exited=new Promise(resolve=>child.on('exit',code=>resolve(code)));
+ let browser;
+ try{
+  for(let n=0;n<200&&!fs.existsSync(fixture);n++)await new Promise(r=>setTimeout(r,100));
+  if(!fs.existsSync(fixture))throw Error('Browser fixture did not start: '+logs);
+  const info=JSON.parse(fs.readFileSync(fixture));
+  browser=await chromium.launch({headless:true,executablePath:process.env.KANUS_CHROMIUM||undefined});
+  const page=await browser.newPage({viewport:{width:1280,height:960}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(info.url);await page.locator('#license').fill('us1.fixture-not-a-real-license');await page.getByRole('button',{name:'Doğrula ve kaydet'}).click();
+  await page.waitForFunction(()=>document.getElementById('license-status').textContent.includes('Lisans doğrulandı'));
+  await page.locator('#project').fill('browser-project');await page.locator('#prompt').fill('Create a fixture calculator project');
+  await page.locator('#attachments').setInputFiles({name:'requirements.txt',mimeType:'text/plain',buffer:Buffer.from('calculator plus readme')});
+  await page.getByRole('button',{name:'Projeyi hazırla'}).click();await page.locator('#review').waitFor({state:'visible'});
+  assert(!fs.existsSync(path.join(info.workspace,'browser-project')),'wrote files before user review');
+  await page.getByRole('button',{name:'İnceledim, yeni projeyi oluştur'}).click();
+  await page.waitForFunction(()=>document.getElementById('task-status').textContent.includes('Proje oluşturuldu:'));
+  assert.equal(fs.readFileSync(path.join(info.workspace,'browser-project/README.md'),'utf8'),'KANUS_BROWSER_PROJECT_OK');
+  await page.getByText('Profil ekle',{exact:true}).click();await page.locator('#connection-name').fill('Test MCP');await page.locator('#connection-url').fill(info.mcp);await page.locator('#connection-token').fill('fixture-session-key');
+  await page.getByRole('button',{name:'Profili kaydet'}).click();await page.getByRole('button',{name:'MCP bağlantısını doğrula'}).click();
+  await page.waitForFunction(()=>document.getElementById('connection-status').textContent.includes('bağlantı kuruldu'));
+  assert(!fs.readFileSync(info.settings_file,'utf8').includes('fixture-session-key'),'MCP token persisted');
+  await page.locator('#connection-name').fill('Test uygulama');await page.locator('#connection-kind').selectOption('app');await page.locator('#connection-url').fill('https://example.com/app');await page.getByRole('button',{name:'Profili kaydet'}).click();
+  await page.getByRole('button',{name:'Uygulamayı aç ↗'}).click();
+  for(let n=0;n<50&&!fs.existsSync(info.opened_file);n++)await new Promise(r=>setTimeout(r,50));
+  assert.equal(fs.readFileSync(info.opened_file,'utf8'),'https://example.com/app');
+  await page.locator('#project').fill('broken-project');await page.locator('#prompt').fill('simulate-truncation');await page.getByRole('button',{name:'Projeyi hazırla'}).click();
+  await page.waitForFunction(()=>document.getElementById('task-error').textContent.includes('Model akışı tamamlanmadı'));
+  assert(!fs.existsSync(path.join(info.workspace,'broken-project')),'truncated model created files');
+  await page.screenshot({path:path.join(base,'panel-desktop.png'),fullPage:true});
+  await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(base,'panel-mobile.png'),fullPage:true});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false,'horizontal overflow');assert.deepEqual(errors,[]);
+  fs.writeFileSync(path.join(base,'browser-result.json'),JSON.stringify({browser_gui:'PASS_FIXTURE_ONLY',license_save:true,attachment_project_review_apply:true,http_mcp_handshake:true,app_profile_open:true,truncation_no_write:true,mobile_no_overflow:true,live_model:'NOT TESTED',native_windows_gui:'NOT TESTED'},null,2));
+ } finally {if(browser)await browser.close();fs.writeFileSync(fixture+'.done','done');const code=await exited;fs.writeFileSync(path.join(base,'go-fixture.log'),logs);if(code!==0)throw Error('Fixture failed: '+logs);}
+ console.log('BROWSER_FIXTURE_PASS: license, attachments, review/apply, MCP, app profile, truncated-stream rejection');
+})().catch(e=>{console.error(e.message);process.exitCode=1;});

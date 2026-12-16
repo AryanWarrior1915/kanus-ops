@@ -18,6 +18,8 @@ from dataclasses import dataclass
 REPOSITORY = "AryanWarrior1915/kanus-ops"
 WORKFLOW = "pipeline-regression.yml"
 PRODUCT_VERSION = "2026.11.06.12"
+PINNED_DISTRIBUTION_MIRROR_TAG = "candidate-20261216-34e01a57ae46"
+MAX_DISTRIBUTION_BYTES = 24 * 1024 * 1024
 
 
 class ReleaseError(Exception):
@@ -87,6 +89,39 @@ def verify_members(files, binary_sha256):
         matched += digest(read()) == binary_sha256
     if matched != 1:
         raise ReleaseError("embedded_binary_identity_mismatch")
+
+
+def download_distribution(distribution):
+    """Read one pinned public archive; only transport failures permit a mirror."""
+    if distribution not in DISTRIBUTIONS:
+        raise ReleaseError("distribution_not_pinned")
+    sources = (
+        ("primary", "https://kanus.org/downloads/" + distribution.name),
+        ("mirror", "https://github.com/" + REPOSITORY + "/releases/download/"
+         + PINNED_DISTRIBUTION_MIRROR_TAG + "/" + distribution.name),
+    )
+    for source, url in sources:
+        print(json.dumps({"distribution_download_source": source, "phase": "fetch"}), flush=True)
+        request = urllib.request.Request(url, headers={"User-Agent": "KANUS-release-packager"})
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                data = response.read(MAX_DISTRIBUTION_BYTES + 1)
+        except urllib.error.HTTPError as error:
+            # HTTP rejection is not a transport failure, including auth/rate limits.
+            raise ReleaseError("distribution_" + source + "_http_" + str(error.code)) from None
+        except (urllib.error.URLError, TimeoutError):
+            if source == "primary":
+                print(json.dumps({"distribution_download_source": source,
+                                  "phase": "network_error_using_pinned_mirror"}), flush=True)
+                continue
+            raise ReleaseError("distribution_mirror_network_error") from None
+        if len(data) > MAX_DISTRIBUTION_BYTES:
+            raise ReleaseError("distribution_download_size")
+        # Verification errors never select another source. Both archive and
+        # embedded binary identities must match the existing distribution pins.
+        verify_distribution(data, distribution)
+        return data
+    raise ReleaseError("distribution_download_unavailable")
 
 
 def git(root, *args):
@@ -167,9 +202,8 @@ def prepare(root, output, source_sha, ci=None, include_panel=False):
         if path.exists():
             data = path.read_bytes()
         else:
-            with urllib.request.urlopen("https://kanus.org/downloads/" + distribution.name, timeout=45) as response:
-                data = response.read(24 * 1024 * 1024 + 1)
-        if len(data) > 24 * 1024 * 1024:
+            data = download_distribution(distribution)
+        if len(data) > MAX_DISTRIBUTION_BYTES:
             raise ReleaseError("distribution_download_size")
         verify_distribution(data, distribution)
         path.write_bytes(data)

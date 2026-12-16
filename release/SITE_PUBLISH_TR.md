@@ -1,5 +1,9 @@
 # Mevcut kanus.org için ek indirme paketi
 
+Bu araç ayrı kaynak paneli için hazırlanmış **deneysel** ek pakettir.
+Kullanıcının esas aldığı mevcut Version 2026.11.06.12'nin yerine dağıtılmaz.
+Varsayılan mağaza indirmesi ve otomatik yayın özgün .12 paketlerini korur.
+
 `build_site_distribution.py`, kaynak commit'i
 `0b9c2f39fe5ea0d8ad694f20e5800de463d58574` olan, yayımlanmış yeni kaynak panelini
 ayrı bir statik indirme dizinine hazırlar. Sunucuya bağlanmaz; DNS, Nginx, API,

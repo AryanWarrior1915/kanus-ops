@@ -14,6 +14,10 @@ Windows/Linux ikilileri ve üçüncü taraf lisanslarını içeren ayrı ZIP ür
 Yeni istemcinin kaynak commit'i, ikili hash'leri ve açık kabul durumları
 `source_panel` alanında eski dağıtımlardan ayrı kaydedilir.
 
+Kullanıcının mevcut Version 2026.11.06.12'yi temel alma düzeltmesiyle otomatik
+yayın `--include-panel` kullanmaz. Yeni kaynak paneli yalnız açıkça seçilen
+deneysel derleme seçeneğidir; özgün .12'nin uyumlu güncellemesi sayılmaz.
+
 Yerelde yalnız paket hazırlamak için temiz, commit edilmiş checkout'ta:
 
 ```sh

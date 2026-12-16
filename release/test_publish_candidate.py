@@ -1,8 +1,10 @@
 import copy
+import contextlib
 import io
 import pathlib
 import tempfile
 import unittest
+import urllib.error
 import urllib.parse
 import zipfile
 from unittest import mock
@@ -93,6 +95,82 @@ class ReleaseTests(unittest.TestCase):
                 data, distribution = self.archive(filename=name)
                 with self.assertRaisesRegex(release.ReleaseError, "unsafe_archive_path"):
                     release.verify_distribution(data, distribution)
+
+    def download_fixture(self, body=b"MZfixture"):
+        data, fixture = self.archive(body=body)
+        distribution = release.Distribution(release.DISTRIBUTIONS[0].name,
+                                            fixture.sha256, fixture.binary_sha256, "windows")
+        return data, distribution
+
+    def test_public_network_failure_uses_only_exact_pinned_verified_mirror(self):
+        for first_failure in [urllib.error.URLError("private transport reason"), TimeoutError("private timeout")]:
+            with self.subTest(failure=type(first_failure).__name__):
+                data, distribution = self.download_fixture()
+                with mock.patch.object(release, "DISTRIBUTIONS", (distribution,)), \
+                        mock.patch.object(release.urllib.request, "urlopen", side_effect=[first_failure, io.BytesIO(data)]) as fetch, \
+                        contextlib.redirect_stdout(io.StringIO()) as log:
+                    self.assertEqual(release.download_distribution(distribution), data)
+                requests = [call.args[0] for call in fetch.call_args_list]
+                self.assertEqual([r.full_url for r in requests], [
+                    "https://kanus.org/downloads/" + distribution.name,
+                    "https://github.com/AryanWarrior1915/kanus-ops/releases/download/"
+                    "candidate-20261216-34e01a57ae46/" + distribution.name,
+                ])
+                self.assertTrue(all(not r.has_header("Authorization") for r in requests))
+                self.assertNotIn("private", log.getvalue())
+
+    def test_download_checksum_mismatch_never_falls_back(self):
+        data, distribution = self.download_fixture()
+        with mock.patch.object(release, "DISTRIBUTIONS", (distribution,)), \
+                mock.patch.object(release.urllib.request, "urlopen", return_value=io.BytesIO(data + b"changed")) as fetch, \
+                contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaisesRegex(release.ReleaseError, "distribution_checksum_mismatch"):
+            release.download_distribution(distribution)
+        self.assertEqual(fetch.call_count, 1)
+
+    def test_http_rejection_never_falls_back_even_for_auth_or_rate_limit(self):
+        _, distribution = self.download_fixture()
+        for status in [401, 403, 429, 503]:
+            with self.subTest(status=status):
+                error = urllib.error.HTTPError("https://kanus.org/downloads/public.zip", status,
+                                               "private response reason", {}, None)
+                with mock.patch.object(release, "DISTRIBUTIONS", (distribution,)), \
+                        mock.patch.object(release.urllib.request, "urlopen", side_effect=error) as fetch, \
+                        contextlib.redirect_stdout(io.StringIO()), \
+                        self.assertRaisesRegex(release.ReleaseError, "^distribution_primary_http_" + str(status) + "$"):
+                    release.download_distribution(distribution)
+                self.assertEqual(fetch.call_count, 1)
+
+    def test_second_public_source_network_failure_has_only_safe_reason(self):
+        _, distribution = self.download_fixture()
+        with mock.patch.object(release, "DISTRIBUTIONS", (distribution,)), \
+                mock.patch.object(release.urllib.request, "urlopen", side_effect=[
+                    urllib.error.URLError("private primary reason"),
+                    urllib.error.URLError("private mirror reason"),
+                ]) as fetch, contextlib.redirect_stdout(io.StringIO()) as log, \
+                self.assertRaisesRegex(release.ReleaseError, "^distribution_mirror_network_error$"):
+            release.download_distribution(distribution)
+        self.assertEqual(fetch.call_count, 2)
+        self.assertNotIn("private", log.getvalue())
+
+    def test_mirror_archive_must_still_match_the_embedded_binary_pin(self):
+        data, distribution = self.download_fixture(body=b"another-binary")
+        with mock.patch.object(release, "DISTRIBUTIONS", (distribution,)), \
+                mock.patch.object(release.urllib.request, "urlopen", side_effect=[
+                    urllib.error.URLError("network failure"), io.BytesIO(data),
+                ]) as fetch, contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaisesRegex(release.ReleaseError, "embedded_binary_identity_mismatch"):
+            release.download_distribution(distribution)
+        self.assertEqual(fetch.call_count, 2)
+
+    def test_authenticated_github_requests_never_use_public_download_fallback(self):
+        api = release.GitHub("fixture-token-not-valid")
+        with mock.patch.object(api.opener, "open", side_effect=urllib.error.URLError("network failure")) as request, \
+                mock.patch.object(release, "download_distribution") as download, \
+                self.assertRaises(urllib.error.URLError):
+            api.request("GET", "/git/ref/heads/main")
+        self.assertEqual(request.call_count, 1)
+        download.assert_not_called()
 
     def test_stale_main_cannot_publish(self):
         self.api.sha = "b" * 40

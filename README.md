@@ -4,9 +4,18 @@
 [Yayın kapsamı ve doğrulama](release/README_TR.md)
 
 [Mağaza sitesindeki panel indirme sayfası](https://shop.kanus.org/pages/kanus-panel-indir)
-yayımlandı ve ana menüye bağlandı. Shopify CDN'indeki ZIP'in SHA256'sı
-doğrulandı. [Yayın kaydı](website/PUBLICATION.json), mağaza yayını ile erişim
+yayımlandı ve ana menüye bağlandı. Kullanıcının düzeltmesi doğrultusunda
+varsayılan indirmeler kanus.org'daki özgün **Version 2026.11.06.12** paketleridir.
+[Yayın kaydı](website/PUBLICATION.json), mağaza yayını ile erişim
 gerektiren kanus.org ana site dağıtımını ayrı kaydeder.
+
+## Geliştirme temeli: mevcut Version 2026.11.06.12
+
+Mevcut panel dosya ekleri ve MCP/uygulama profillerini zaten içerir. Ayrı
+`panel/` uygulaması onun uyumlu güncellemesi değildir; varsayılan yayın onu
+yeniden derleyip mevcut sürümün yerine koymaz. Özgün .12 çalışma ağacı tam
+eşleştirilmeden yeni kaynak paneli .12'nin devamı veya nihai ticari sürüm diye
+sunulmaz. Yeni istemcinin kaynakları deneysel çalışma olarak korunur.
 
 ## Yeni kaynak paneli
 

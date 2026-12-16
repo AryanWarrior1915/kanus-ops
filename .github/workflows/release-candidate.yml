@@ -39,4 +39,4 @@ jobs:
         env:
           SOURCE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 release/publish_candidate.py --publish --include-panel
+        run: python3 release/publish_candidate.py --publish

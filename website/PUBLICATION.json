@@ -1,27 +1,34 @@
 {
-  "checked_utc": "2026-12-16T12:08:08.570759+00:00",
+  "checked_utc": "2026-12-16T12:19:19.112439+00:00",
   "user_publication_approval_received": true,
   "download_page": {
     "url": "https://shop.kanus.org/pages/kanus-panel-indir",
     "published": true,
     "public_http_status": 200,
     "main_menu_link_verified": true,
-    "mobile_horizontal_overflow": false
+    "mobile_horizontal_overflow": false,
+    "primary_version": "2026.11.06.12",
+    "primary_distribution": "Original US-panel, not new source-panel implementation",
+    "original_windows_zip_url": "https://kanus.org/downloads/US-panel-2026.11.06.12-attachments-windows-amd64-7a826392097b.zip",
+    "original_linux_archive_url": "https://kanus.org/downloads/US-panel-2026.11.06.12-attachments-linux-amd64-7107b16a32c7.tar.gz",
+    "source_panel_primary": false
   },
   "panel_archive": {
     "url": "https://cdn.shopify.com/s/files/1/0855/7346/8388/files/KANUS-source-panel-0b9c2f39fe5e.zip?v=1797422659",
     "bytes": 12666534,
     "sha256": "874363ab74e652e4d42a9218c006d52e87f28d4ad4061a4139b18da9d85d7bc7",
     "public_download_sha256_verified": true,
-    "source_commit": "0b9c2f39fe5ea0d8ad694f20e5800de463d58574"
+    "source_commit": "0b9c2f39fe5ea0d8ad694f20e5800de463d58574",
+    "status": "Historical separate experimental client; no longer primary store download"
   },
   "main_site": {
     "url": "https://kanus.org",
     "new_panel_deployed": false,
     "reason": "No configured authenticated VPS or site deployment connection",
     "old_downloads_preserved": true,
-    "root_frontend_links_still_previous_panel": true,
-    "static_bundle_prepared": true
+    "root_frontend_links_still_previous_panel": false,
+    "static_bundle_prepared": true,
+    "root_frontend_links_original_2026_11_06_12": true
   },
   "shop_policies": {
     "published": false,
@@ -36,5 +43,21 @@
     "New source EXE native Windows GUI with real license/model",
     "Paid customer payment/webhook/license/credit settlement/email delivery",
     "Image GPU and pricing acceptance outside current text panel scope"
-  ]
+  ],
+  "development_baseline": "Existing kanus.org Version 2026.11.06.12 attachments-connections",
+  "product_direction_correction": {
+    "reason": "User required extending existing .12 instead of rebuilding client",
+    "original_attachment_capacity": {
+      "files": 12,
+      "per_file_bytes": 262144,
+      "total_bytes": 1048576
+    },
+    "source_panel_attachment_capacity": {
+      "files": 8,
+      "per_file_bytes": 32768,
+      "total_bytes": 98304
+    },
+    "source_panel_drop_in_upgrade": false,
+    "source_panel_default_publication": false
+  }
 }

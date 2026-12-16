@@ -1,0 +1,40 @@
+{
+  "checked_utc": "2026-12-16T12:08:08.570759+00:00",
+  "user_publication_approval_received": true,
+  "download_page": {
+    "url": "https://shop.kanus.org/pages/kanus-panel-indir",
+    "published": true,
+    "public_http_status": 200,
+    "main_menu_link_verified": true,
+    "mobile_horizontal_overflow": false
+  },
+  "panel_archive": {
+    "url": "https://cdn.shopify.com/s/files/1/0855/7346/8388/files/KANUS-source-panel-0b9c2f39fe5e.zip?v=1797422659",
+    "bytes": 12666534,
+    "sha256": "874363ab74e652e4d42a9218c006d52e87f28d4ad4061a4139b18da9d85d7bc7",
+    "public_download_sha256_verified": true,
+    "source_commit": "0b9c2f39fe5ea0d8ad694f20e5800de463d58574"
+  },
+  "main_site": {
+    "url": "https://kanus.org",
+    "new_panel_deployed": false,
+    "reason": "No configured authenticated VPS or site deployment connection",
+    "old_downloads_preserved": true,
+    "root_frontend_links_still_previous_panel": true,
+    "static_bundle_prepared": true
+  },
+  "shop_policies": {
+    "published": false,
+    "user_approval_received": true,
+    "required_oauth_scope": "write_legal_policies",
+    "write_result": "ACCESS_DENIED"
+  },
+  "runtime_or_gpu_changed": false,
+  "customer_message_sent": false,
+  "commercial_ready": false,
+  "open_acceptance": [
+    "New source EXE native Windows GUI with real license/model",
+    "Paid customer payment/webhook/license/credit settlement/email delivery",
+    "Image GPU and pricing acceptance outside current text panel scope"
+  ]
+}

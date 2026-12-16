@@ -122,14 +122,14 @@
     "change": "Honor image admission denials, record EXE source evidence, and add verified candidate publication",
     "imported_hashes_are_historical": true,
     "current_changed_files_sha256": {
-      "README.md": "ddbf0d59e427612b2b4b64bbf8517ad6d084ac4fa91dc0dcbb16f74cf5999bfa",
+      "README.md": "42d1cdf919aa75541bdfb61bf70157965ba00c7ed34bef9c7d42cc7ff7b27c38",
       "chatgpt-satis-hazir/imageapi/imageapi.go": "d945d4be61252017ebd629ea3580a89a8a2856aa2c041840daeab8954b9d0e1c",
       "chatgpt-satis-hazir/imageapi/imageapi_test.go": "07c5943ad8f538f93d0f4438ef771a77b2ff6ffce229c5a098a461b45e763577",
       "chatgpt-satis-hazir/imageapi/admission_test.go": "8f734e022ac097c0e7f72467558ece70c633fb1b3d96414df9cd38d4c1178ef1",
       "chatgpt-satis-hazir/docs/IMAGE_ADMISSION_FIX_20261216.md": "5e33d20abd0f492b1131e072b091d4f5b977cb2d41bbe53df273b1b2d54d668c",
       "chatgpt-satis-hazir/docs/PANEL_SOURCE_AUDIT_20261216.json": "2410a0a874ff2db942b26ee302e115021c9c81d1b7e5d2a7976cb3ac82ee7690",
       ".gitignore": "5a0ba4d70fe740728e6f2050f70ce2ee6d38e8390f83b96a8b2eb87dc4ba6e14",
-      ".github/workflows/pipeline-regression.yml": "0ddec8fa9313d36f7508a945ce00da77abcd20895d43d74dfc279c989c88b0ae",
+      ".github/workflows/pipeline-regression.yml": "b0775702a874daa172b9f8beed80c1bd44a4a3ab283f2dfe9cbea6ff93e7f524",
       ".github/workflows/release-candidate.yml": "045ef5d6190b260221fcc931be4913f03afeab3eae587928aeb3402b1095d94f",
       "release/publish_candidate.py": "2eb49e6cb02cb98be66cf1eb94b3d0b75d9449b16df6fd81f40777d29f2df42a",
       "release/test_publish_candidate.py": "a04e3da61e9ce1b059315f704ed743dee4e446a66f163e6d2c169b7c03e6ae31",
@@ -145,7 +145,8 @@
     "source_and_binary_checksums_required": true,
     "exact_main_ci_required": true,
     "original_product_version": "2026.11.06.12",
-    "live_site_or_runtime_changed": false
+    "live_site_or_runtime_changed": true,
+    "runtime_changed": false
   },
   "source_panel_development": {
     "implementation": "New separate client; not recovered dirty legacy working tree",
@@ -169,8 +170,8 @@
       "panel/store_windows_test.go": "49f4eb7558a5384ddfe7472f5669173d5f3af0a1f3017fc804017f6d9de801bc",
       "panel/stream.go": "484681cdd1c3e744106c9be9038a5e419b96826aed5f2d4153fba1bb3624205e",
       "panel/style.css": "1425d8224191d93e7a3f8eb7a1fc946ceb3c0542cd6586ff4d46c1dd7b6c0692",
-      "web-policies/READINESS.json": "03944e52f62a1bad0012b25354557d8b851394feec4684298df2e408e8037afb",
-      "web-policies/README_TR.md": "28f9468458796a3a8087ffde69cb177d2cf059b6aa20f248a18594769db8ba5e",
+      "web-policies/READINESS.json": "30e6a113a4b79247f76f7c25c4ba6894b7c8b9e3163fbfde32bc46f747b3663a",
+      "web-policies/README_TR.md": "5d5d8c6e5ef9eefe2858ce0bcae6b5d21b61f9d0d036d39ca2be1a140ccfee32",
       "web-policies/contact-information.html": "a83e359503469001cf3f7bbc298edeef1d563f3bc86ba83737a16f4beb145e86",
       "web-policies/refund-policy.html": "330e452344139e635783926f0c171b139e4d0e4a5219143e13a1837221fc96b0",
       "web-policies/shipping-policy.html": "29e3d86d8464dea5e335ab85060dfceabac1cea0bcd0f8906d72bd59365e5028",
@@ -179,5 +180,18 @@
     "public_private_shop_address_included": false,
     "policy_publication": false,
     "live_model_and_native_windows_gui_acceptance": "NOT TESTED"
+  },
+  "website_publication": {
+    "publication_record": "website/PUBLICATION.json",
+    "shop_site_published": true,
+    "main_kanus_org_deployed": false,
+    "runtime_policy_changed": false,
+    "files_sha256": {
+      "website/download-page.html": "b0522de315a61650396b1b420562ff37fbb8b56dd5e4708990b8ec6d2f0fcf13",
+      "website/PUBLICATION.json": "3522115a83368928686302a511907d80be261312600470d851c13676a5561b5d",
+      "release/build_site_distribution.py": "9ae379e6bbe70108a5a6b70a0002be46d0c64c8096b7d744be4dd639d2b5a5c1",
+      "release/test_site_distribution.py": "c61959f2d1090a6183a49d3aeb0b191de2cbde7bd526213545327ac3f8776911",
+      "release/SITE_PUBLISH_TR.md": "89bad2833a9229b4c02ea45c2fc8e8f0296c23ae322d8b756131012c9ed1398b"
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-16T11:26:39.821154+00:00",
+  "checked_utc": "2026-12-16T12:08:08.570759+00:00",
   "store": "19einb-qz.myshopify.com",
   "primary_domain": "https://shop.kanus.org",
   "connected_app": "Shopify ChatGPT MCP App",
@@ -28,9 +28,23 @@
   "provider_action_sent": false,
   "policy_write_attempt": {
     "type": "SHIPPING_POLICY",
-    "stage": "automatic_approval_review",
-    "result": "REJECTED",
-    "reason": "Previous user preference against unnecessary publication; exact legal/customer-facing write not explicitly approved",
-    "shopify_write_sent": false
-  }
+    "stage": "Shopify Admin GraphQL",
+    "result": "ACCESS_DENIED",
+    "reason": "Missing write_legal_policies OAuth access scope",
+    "shopify_write_sent": true,
+    "policy_changed": false,
+    "readback_existing_types": [
+      "PRIVACY_POLICY"
+    ]
+  },
+  "policy_write_attempt_history": [
+    {
+      "type": "SHIPPING_POLICY",
+      "stage": "automatic_approval_review",
+      "result": "REJECTED",
+      "reason": "Previous user preference against unnecessary publication; exact legal/customer-facing write not explicitly approved",
+      "shopify_write_sent": false
+    }
+  ],
+  "user_publication_approval_received": true
 }

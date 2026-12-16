@@ -25,7 +25,10 @@ mevcut HMAC sırrıyla aynı kimliğe sahipmiş gibi kaydedilmedi. Mevcut hook'a
 geçiş, onun uygulama oturumu ve sunucu tarafı imza doğrulamasıyla yapılmalıdır.
 Gerçek ödeme veya müşteri e-postası testi yapılmadı.
 
-Dijital teslim metnini ekleme denemesi, Shopify’a iletilmeden otomatik onay
-denetimince reddedildi: önceki gereksiz bilgiyi yayımlamama tercihi ve bu
-metin için açık onay bulunmaması gerekçe gösterildi. Taslaklar korunur;
-politika yayımlanmış veya bu engel aşılmış sayılmaz.
+İlk dijital teslim metni ekleme denemesi, Shopify’a iletilmeden otomatik onay
+denetimince reddedilmişti. Kullanıcı daha sonra tüm hazırlanmış yayın işlerini
+açıkça onayladı. Aynı metin bu onayla yeniden gönderildi; bu kez Shopify,
+`write_legal_policies` yetkisi eksik olduğu için `Access denied` döndürdü.
+Güncel engel kullanıcı onayı değil, bağlı uygulamanın OAuth kapsamıdır.
+Okuma kontrolünde hâlâ yalnız önceki gizlilik politikası mevcut.
+Metinler başka sayfalara kopyalanarak bu yetki engeli aşılmadı.

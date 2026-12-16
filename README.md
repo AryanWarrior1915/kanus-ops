@@ -3,6 +3,11 @@
 [Sürüm adayları ve indirmeler](https://github.com/AryanWarrior1915/kanus-ops/releases) ·
 [Yayın kapsamı ve doğrulama](release/README_TR.md)
 
+[Mağaza sitesindeki panel indirme sayfası](https://shop.kanus.org/pages/kanus-panel-indir)
+yayımlandı ve ana menüye bağlandı. Shopify CDN'indeki ZIP'in SHA256'sı
+doğrulandı. [Yayın kaydı](website/PUBLICATION.json), mağaza yayını ile erişim
+gerektiren kanus.org ana site dağıtımını ayrı kaydeder.
+
 ## Yeni kaynak paneli
 
 [Yeni Windows/Linux istemcisi](panel/README_TR.md) bu depoda tam kaynaklarıyla
@@ -32,10 +37,11 @@ bir araya getirir. Eski operasyon arşivinin tamamı bu depoya taşınmadı.
 
 400 kayıtlı gerçek model devamı ve Linux panel proje testi geçmişte PASS verdi.
 Windows manuel testi kullanıcı tarafından `windows OK` olarak bildirildi.
-**Yayımlanmış güncel Windows EXE'sinin ve Go transport'unun tam Go kaynakları
-bu depoda yoktur.** Bu depo tek başına güncel Windows EXE'sini yeniden üretmez.
-Dosya eki ve HTTP MCP/uygulama profili arayüzlerinin kaynakları kurtarılmış
-gibi sunulmaz. Ürünün tümü için ticari sürüm kabulü verilmiş değildir.
+**Önceki US-panel EXE'sinin ve Go transport'unun tam Go kaynakları
+bu depoda yoktur.** Yeni `KANUS-source-panel` istemcisi ise `panel/` kaynaklarından
+yeniden derlenir. Yeni dosya eki ve HTTP MCP/uygulama profili arayüzleri
+geliştirildi; eski çalışma ağacı kurtarılmış gibi sunulmaz. Ürünün tümü için
+ticari sürüm kabulü verilmiş değildir.
 
 ## Çalışma politikası
 

@@ -1,0 +1,50 @@
+# KAN.US geliştirme deposu
+
+Bu depo KAN.US çalışma kitini, yayımlanmış Cloud/VPS paketlerinden SHA256 ile
+doğrulanarak geri alınan Python kaynaklarını ve çevrimdışı regresyon testlerini
+bir araya getirir. Eski operasyon arşivinin tamamı bu depoya taşınmadı.
+
+## Kaynaklar ve durum
+
+- [Cloud/VPS metin ve model hattı](chatgpt-satis-hazir/pipeline/README_CURRENT_TR.md):
+  denetleyici, kaynak izni, sağlayıcı başlatma hataları ve çıktı devamı.
+- [Çalışma kiti](chatgpt-satis-hazir/README.md): görsel motoru CPU kaynakları,
+  ayrı Go görsel API paketi, planlar ve tarihsel kontrol listeleri.
+- [Kabul ve açık işler](chatgpt-satis-hazir/docs/DEVAM_DURUMU_20261122.json):
+  model/proje kanıtlarını genel ticari sürüm kabulünden ayırır.
+- [Kaynak kökeni ve dosya hash'leri](SOURCE_PROVENANCE.json).
+
+400 kayıtlı gerçek model devamı ve Linux panel proje testi geçmişte PASS verdi.
+Windows manuel testi kullanıcı tarafından `windows OK` olarak bildirildi.
+**Yayımlanmış güncel Windows EXE'sinin ve Go transport'unun tam Go kaynakları
+bu depoda yoktur.** Bu depo tek başına güncel Windows EXE'sini yeniden üretmez.
+Dosya eki ve HTTP MCP/uygulama profili arayüzlerinin kaynakları kurtarılmış
+gibi sunulmaz. Ürünün tümü için ticari sürüm kabulü verilmiş değildir.
+
+## Çalışma politikası
+
+Kullanıcının seçtiği mevcut ds-a100 politikası: günlük çalışma süresi ve günlük
+başlatma sınırı kapalı; oturum 60 dakika, boşta kalma 10 dakika, görev penceresi
+20 dakika, Cloud HTTP taşıması 30 dakika. Sayaçlar sıfırlanmaz. Sağlayıcının
+tek istek token sınırı kaldırılmış değildir; doğrulanmış çıktı devamı kullanılır.
+
+## Doğrulama
+
+Python 3.12 ve Go 1.27.4 ile yapılan yerel regresyonda 413 testten 411'i geçti,
+ikisi eksik dış kanıt/bağımlılık nedeniyle atlandı. Bu sonuç canlı dağıtım veya
+GPU kabul testi değildir. GitHub Actions aynı çevrimdışı kontrolleri çalıştırır;
+başarısı [Actions](https://github.com/AryanWarrior1915/kanus-ops/actions) sekmesinden izlenir.
+
+```sh
+cd chatgpt-satis-hazir/pipeline
+python3 verify_recovered_sources.py
+python3 -m unittest -v test_recovered_sources test_cloud_prepare test_registry_publish
+cd cloud
+python3 -m unittest discover -v
+```
+
+Diğer VPS, CPU ve Go test komutları
+[CI dosyasında](.github/workflows/pipeline-regression.yml) yer alır.
+CI model çağrısı, GPU başlatma veya canlı kurulum yapmaz. Transport ikilisi ve
+model ağırlıkları Git'e alınmaz; gereken transport'un ayrı doğrulama akışı
+[pipeline belgesinde](chatgpt-satis-hazir/pipeline/README_CURRENT_TR.md) açıklanır.

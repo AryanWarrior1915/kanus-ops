@@ -116,5 +116,21 @@
     "chatgpt-satis-hazir/pipeline/vps_output_runtime_upgrade.py": "b69be527b543db068fc5931b1ee0304c6106e2307f43a807f54a472f264da556",
     "chatgpt-satis-hazir/pipeline/vps_policy_upgrade.py": "fd2c86d2702deb93ca0ba618d198780082fada335382bac690b22aa5bdd4d2ae",
     "chatgpt-satis-hazir/pipeline/vps_provider_context_upgrade.py": "276b044eb0dc0ed9fd14167a795292720940689fbab4620224fea71c2f717d5e"
+  },
+  "development_after_import": {
+    "base_commit": "aba533c516e6ecc4dad0e2ebc4ae64ebf743b1a4",
+    "change": "Honor explicit image admission denials; record published EXE VCS evidence",
+    "imported_hashes_are_historical": true,
+    "current_changed_files_sha256": {
+      "README.md": "b5198b00389fde82f81e9744ba923b9107ea683a1306d5d8b8c984c9968db78c",
+      "chatgpt-satis-hazir/imageapi/imageapi.go": "d945d4be61252017ebd629ea3580a89a8a2856aa2c041840daeab8954b9d0e1c",
+      "chatgpt-satis-hazir/imageapi/imageapi_test.go": "07c5943ad8f538f93d0f4438ef771a77b2ff6ffce229c5a098a461b45e763577",
+      "chatgpt-satis-hazir/imageapi/admission_test.go": "8f734e022ac097c0e7f72467558ece70c633fb1b3d96414df9cd38d4c1178ef1",
+      "chatgpt-satis-hazir/docs/IMAGE_ADMISSION_FIX_20261216.md": "5e33d20abd0f492b1131e072b091d4f5b977cb2d41bbe53df273b1b2d54d668c",
+      "chatgpt-satis-hazir/docs/PANEL_SOURCE_AUDIT_20261216.json": "2410a0a874ff2db942b26ee302e115021c9c81d1b7e5d2a7976cb3ac82ee7690"
+    },
+    "cloud_vps_snapshot_changed": false,
+    "runtime_policy_changed": false,
+    "live_deployment_sent": false
   }
 }

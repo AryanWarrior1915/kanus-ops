@@ -1,0 +1,145 @@
+{
+  "record_date": "2026-11-22",
+  "timezone": "Europe/Istanbul",
+  "recovery_checked_utc": "2026-12-16",
+  "repository": {
+    "url": "https://github.com/AryanWarrior1915/kanus-ops",
+    "source_repository": "https://github.com/expandera256-beep/kanus-ops",
+    "source_base_commit": "1597cffaf30952e1bc0e227333d21bf1861b110b",
+    "source_working_branch": "work/resume-20261122",
+    "target_branch": "main",
+    "connected_account": "AryanWarrior1915",
+    "target_push_permission": true,
+    "publication_state": "Publication is recorded by the containing Git commit; no live deployment implied"
+  },
+  "source_identity": "2a42959fbc4d4bd46c9033507190ce4c307188ee02476555d0dea231a0796647",
+  "accepted_text_pipeline": {
+    "evidence_scope": "Historical user-provided model/project JSON and GCP read-only output; no new live model test in this recovery",
+    "managed_origin": "https://kanus-go-2a42959fbc---us-commerce-iqhblf63dq-ez.a.run.app",
+    "stress400_retest": "PASS",
+    "provider_calls": 3,
+    "length_finishes": 2,
+    "anchors_verified": 2,
+    "aggregate_reported_completion_tokens": 20683,
+    "content_bytes": 35534,
+    "per_request_token_limit_removed": false,
+    "linux_panel_project_creation": "PASS",
+    "project_files": [
+      "calculator.py",
+      "records.json",
+      "README.md"
+    ],
+    "dataset_rows_verified": 100,
+    "restricted_semantic_tests": 4,
+    "windows": "PASS_USER_MANUAL_REPORT",
+    "windows_user_statement": "windows OK",
+    "independent_automated_windows": "NOT TESTED",
+    "individual_attachment_mcp_security_acceptance": "NOT SEPARATELY VERIFIED",
+    "provider_vm": "ds-a100",
+    "provider_vm_id": "6979174631840438511",
+    "provider_zone": "europe-west4-b",
+    "provider_machine_type": "a2-highgpu-1g",
+    "configured_accelerator": "1 x nvidia-tesla-a100",
+    "corroborated_session_start": "2026-11-13T14:54:48.707-08:00",
+    "corroborated_session_stop": "2026-11-13T15:37:11.959-08:00",
+    "historical_vm_final_state": "TERMINATED",
+    "current_vm_state": "NOT RECHECKED",
+    "weights_engine_gpu_kernel_identity": "NOT INDEPENDENTLY VERIFIED"
+  },
+  "authorized_runtime_policy": {
+    "daily_runtime_enforced": false,
+    "daily_starts_enforced": false,
+    "max_uptime_seconds": 3600,
+    "idle_seconds": 600,
+    "request_window_seconds": 1200,
+    "cloud_http_timeout_seconds": 1800,
+    "counter_reset": false
+  },
+  "approved_iam": {
+    "role": "usModelOperationRead",
+    "scope": "PROJECT_ZONAL_OPERATION_METADATA",
+    "permissions": [
+      "compute.zoneOperations.get",
+      "compute.zoneOperations.list"
+    ],
+    "original_vm_start_role_preserved": true
+  },
+  "published_source_artifacts": [
+    {
+      "kind": "cloud",
+      "url": "https://kanus.org/downloads/kanus-provider-guard-cloud-9879dfb31512.zip",
+      "sha256": "9879dfb31512ef0da495759fcf02bc767da0709446fc1e79864a8cf0bf6221e1"
+    },
+    {
+      "kind": "vps",
+      "url": "https://kanus.org/downloads/kanus-provider-guard-vps-072c2ceb87d7.zip",
+      "sha256": "072c2ceb87d7d6504c64b836c4926e2c9794a166bd6ce11da80bb5b90f0869b0"
+    }
+  ],
+  "reproducibility": {
+    "cloud_vps_python_sources": "RECOVERED_WITH_CHECKSUM_VERIFICATION",
+    "published_attachments_exe_go_source": "NOT VERIFIED AS THE COMPLETE SOURCE OF THE PUBLISHED ATTACHMENTS EXE",
+    "published_transport_go_source": "NOT RECOVERED FROM THE VERIFIED PUBLIC RUNTIME PACKAGES",
+    "transport_binary_committed": false,
+    "invented_product_version": false
+  },
+  "validation": {
+    "current_local_regression": {
+      "checked_utc": "2026-12-16",
+      "base_commit": "1597cffaf30952e1bc0e227333d21bf1861b110b",
+      "working_tree_changes_included": true,
+      "python_suites": {
+        "cloud": {
+          "tests": 128,
+          "passed": 128
+        },
+        "preparation_and_identity": {
+          "tests": 49,
+          "passed": 49
+        },
+        "vps": {
+          "tests": 115,
+          "passed": 115
+        },
+        "image_cpu": {
+          "tests": 109,
+          "passed": 107,
+          "skipped": 2
+        }
+      },
+      "python_total": 401,
+      "python_passed": 399,
+      "python_skipped": 2,
+      "imageapi_go": {
+        "tests": 12,
+        "passed": 12,
+        "toolchain": "go1.27.4 linux/amd64"
+      },
+      "total": 413,
+      "passed": 411,
+      "skipped": 2,
+      "failed": 0
+    },
+    "github_actions": "PREPARED_NOT_RUN_ON_GITHUB",
+    "tests_are_not_live_acceptance": true
+  },
+  "remaining_commercial_gates": {
+    "complete_reproducible_desktop_source": "OPEN",
+    "shopify_webhook_and_paid_entitlement": "NOT RECHECKED",
+    "smtp_delivery": "NOT ACCEPTED",
+    "legal_and_store_pages": "NOT RECHECKED",
+    "image_gpu_integration": "NOT TESTED",
+    "image_tariff": "PENDING_FAIL_CLOSED",
+    "flux1_schnell_access": "BLOCKED_NO_BYPASS",
+    "finding01_386_and_boot6_individual_acceptance": "NOT SPECIFICALLY RETESTED"
+  },
+  "overall_commercial_release": "NO_GO",
+  "live_actions_this_recovery": {
+    "deployment_sent": false,
+    "model_request_sent": false,
+    "vm_power_action_sent": false,
+    "iam_changed": false,
+    "site_republished": false,
+    "customer_message_sent": false
+  }
+}

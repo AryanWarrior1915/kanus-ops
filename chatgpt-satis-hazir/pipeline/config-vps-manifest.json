@@ -1,0 +1,16 @@
+{
+  "cloud_source_sha256": "2a42959fbc4d4bd46c9033507190ce4c307188ee02476555d0dea231a0796647",
+  "binary": "kanus-model-pipeline-linux-amd64",
+  "binary_sha256": "e37750a434dd3515f14673394e00ee463a3766c262c7d00b846d46b6dd8c6a4e",
+  "provider_start_guard": true,
+  "daily_runtime_enforced": false,
+  "daily_starts_enforced": false,
+  "max_uptime": 3600,
+  "idle": 600,
+  "request_window_seconds": 1200,
+  "cloud_http_timeout_seconds": 1800,
+  "counter_reset": false,
+  "live_output_recovery": "NOT TESTED",
+  "per_request_token_limit_removed": "NOT VERIFIED",
+  "native_windows": "NOT TESTED"
+}

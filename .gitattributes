@@ -1,0 +1,4 @@
+# Preserve the exact bytes of the published, hash-anchored snapshots.
+/chatgpt-satis-hazir/pipeline/** -text
+# Keep the published file's harmless final blank line without changing its hash.
+/chatgpt-satis-hazir/pipeline/cloud/apply_runtime_profile.py whitespace=-blank-at-eof

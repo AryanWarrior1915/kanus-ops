@@ -1,0 +1,68 @@
+name: KAN.US offline pipeline regression
+
+on:
+  push:
+    paths:
+      - 'chatgpt-satis-hazir/pipeline/**'
+      - 'chatgpt-satis-hazir/image-engine/**'
+      - 'chatgpt-satis-hazir/imageapi/**'
+      - '.github/workflows/pipeline-regression.yml'
+  pull_request:
+    paths:
+      - 'chatgpt-satis-hazir/pipeline/**'
+      - 'chatgpt-satis-hazir/image-engine/**'
+      - 'chatgpt-satis-hazir/imageapi/**'
+      - '.github/workflows/pipeline-regression.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      US_REAL_MODEL_TEST: '0'
+      US_REAL_MODEL_E2E: '0'
+      US_DOOR_PROBE: '0'
+      US_REA_NETWORK_TEST: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            chatgpt-satis-hazir/pipeline
+            chatgpt-satis-hazir/image-engine
+            chatgpt-satis-hazir/imageapi
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Verify source identities and tamper rejection
+        working-directory: chatgpt-satis-hazir/pipeline
+        run: |
+          python3 verify_recovered_sources.py
+          python3 -m unittest -v test_recovered_sources
+      - name: Cloud controller and continuation fixtures (no GCP calls)
+        working-directory: chatgpt-satis-hazir/pipeline/cloud
+        run: python3 -m unittest discover -v
+      - name: Preparation and registry fixtures (no deployment)
+        working-directory: chatgpt-satis-hazir/pipeline
+        run: python3 -m unittest -v test_cloud_prepare test_registry_publish
+      - name: VPS and panel acceptance fixtures (no live model)
+        working-directory: chatgpt-satis-hazir/pipeline
+        run: >-
+          python3 -m unittest -v test_output_recovery_probe
+          test_vps_output_recovery_upgrade test_panel_recovery_project_smoke
+          test_vps_native_output_upgrade test_panel_native_project_smoke
+          test_native_output_probe test_vps_provider_context_upgrade
+          test_vps_output_runtime_upgrade test_vps_nginx test_vps_policy_upgrade
+          test_vps_install test_provider_context_probe test_panel_project_smoke
+      - name: CPU image regression (missing external evidence remains SKIP)
+        working-directory: chatgpt-satis-hazir/image-engine
+        run: python3 -m unittest discover -s tests -v
+      - name: Image API fixtures (no tariff or live generator)
+        working-directory: chatgpt-satis-hazir/imageapi
+        run: go test -count=1 ./...

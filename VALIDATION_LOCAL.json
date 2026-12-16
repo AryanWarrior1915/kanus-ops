@@ -1,0 +1,93 @@
+{
+  "checked_utc": "2026-12-16T10:18:12.881012+00:00",
+  "scope": "Local offline fixtures in the clean destination checkout; not live model or GPU acceptance",
+  "suites": {
+    "cloud": {
+      "exit_code": 0,
+      "tests": 128,
+      "skipped": 0,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "relative_directory": "chatgpt-satis-hazir/pipeline/cloud"
+    },
+    "preparation_identity": {
+      "exit_code": 0,
+      "tests": 49,
+      "skipped": 0,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_cloud_prepare",
+        "test_registry_publish",
+        "test_recovered_sources"
+      ],
+      "relative_directory": "chatgpt-satis-hazir/pipeline"
+    },
+    "vps": {
+      "exit_code": 0,
+      "tests": 115,
+      "skipped": 0,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_output_recovery_probe",
+        "test_vps_output_recovery_upgrade",
+        "test_panel_recovery_project_smoke",
+        "test_vps_native_output_upgrade",
+        "test_panel_native_project_smoke",
+        "test_native_output_probe",
+        "test_vps_provider_context_upgrade",
+        "test_vps_output_runtime_upgrade",
+        "test_vps_nginx",
+        "test_vps_policy_upgrade",
+        "test_vps_install",
+        "test_provider_context_probe",
+        "test_panel_project_smoke"
+      ],
+      "relative_directory": "chatgpt-satis-hazir/pipeline"
+    },
+    "image_cpu": {
+      "exit_code": 0,
+      "tests": 109,
+      "skipped": 2,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "relative_directory": "chatgpt-satis-hazir/image-engine"
+    },
+    "imageapi_go": {
+      "exit_code": 0,
+      "tests": 12,
+      "skipped": 0,
+      "command": [
+        "/workspace/toolchains/go/bin/go",
+        "test",
+        "-json",
+        "-count=1",
+        "./..."
+      ],
+      "relative_directory": "chatgpt-satis-hazir/imageapi"
+    }
+  },
+  "total": 413,
+  "passed": 411,
+  "skipped": 2,
+  "success": true,
+  "github_actions": "Not yet run",
+  "live_deployment_sent": false
+}

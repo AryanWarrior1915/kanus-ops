@@ -1,0 +1,20 @@
+[
+  {
+    "file": "inference_lifecycle.py",
+    "source": "us-panel/sre/cloudrun/fixes/build-context-us-commerce/inference_lifecycle.py",
+    "sha256": "9e141f0a7caa98ad0730c43c9f9ab4e1c6b9263a101b1a42b69f289032b7f693",
+    "scope": "Archived reference used for local integration tests; not claimed to be deployed runtime source."
+  },
+  {
+    "file": "managed_inference.py",
+    "source": "us-panel/sre/cloudrun/fixes/build-context-us-commerce/managed_inference.py",
+    "sha256": "0ae01708ff62776b1ca1452526c2bd8afb5c9a882c123f96378d0748f67c63b4",
+    "scope": "Archived reference used for local integration tests; not claimed to be deployed runtime source."
+  },
+  {
+    "file": "storage.py",
+    "source": "us-panel/sre/cloudrun/fixes/build-context-us-commerce/storage.py",
+    "sha256": "7a1bc696cf742dd44b7f37b3131ac595eff52a3510e09396ac898090761fe9d2",
+    "scope": "Archived reference used for local integration tests; not claimed to be deployed runtime source."
+  }
+]

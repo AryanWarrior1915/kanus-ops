@@ -129,10 +129,10 @@
       "chatgpt-satis-hazir/docs/IMAGE_ADMISSION_FIX_20261216.md": "5e33d20abd0f492b1131e072b091d4f5b977cb2d41bbe53df273b1b2d54d668c",
       "chatgpt-satis-hazir/docs/PANEL_SOURCE_AUDIT_20261216.json": "2410a0a874ff2db942b26ee302e115021c9c81d1b7e5d2a7976cb3ac82ee7690",
       ".gitignore": "5a0ba4d70fe740728e6f2050f70ce2ee6d38e8390f83b96a8b2eb87dc4ba6e14",
-      ".github/workflows/pipeline-regression.yml": "3a755666a2aa228e396b5193be48b153b25b0582b2ad4799f5a7a117a74ffd4a",
-      ".github/workflows/release-candidate.yml": "8673e5cd2c31c3f5cdd88f9f998223a18c13ed0ad686fae83412bbe72d7acc3c",
-      "release/publish_candidate.py": "ed618e62597ff761fb6e0c7da4f01fd7a26e431653d70aa3358743df81219dac",
-      "release/test_publish_candidate.py": "658ea217032e325e0ab2f4f9cfa7eceee826c403daf962d84f903dafce2cfd10",
+      ".github/workflows/pipeline-regression.yml": "5bfb191db474305f2ba38fe0627568b3496cca2a8dee2aba00c549ca45f5bd76",
+      ".github/workflows/release-candidate.yml": "2bc8ce41e8ef4d04cc03e206744b585253d7d5bbc0ee3d026ca0e0af078873b4",
+      "release/publish_candidate.py": "dbd3ee173daf9f8735ec4c1c093f143869a767ba48e3136eed5df44ec56d70e2",
+      "release/test_publish_candidate.py": "b48cf16ae623033c0f6b638e6839d673844e1f91cee43b6a6f8b57feec95ce06",
       "release/README_TR.md": "6de32a86ff532dcd6fd60d16180e1ac261a01fb42142ed44c95f6b03fbedd090"
     },
     "cloud_vps_snapshot_changed": false,
@@ -205,9 +205,13 @@
     "files_sha256": {
       "release/build_original_site.py": "da0695674d644b203be049ec3786beb03da1280abfe09ef39dd2def383a4d800",
       "release/test_original_site.py": "a4cb0a5ab2e486a6182a9a7e514980953c070e0acbf08cc23b7657fd7a621f41",
-      "release/ORIGINAL_SITE_RELEASE_TR.md": "497df24b260fb2d8dc2444666cfa792ecc3357d15d06aa0a16a8802f1f4e6aba",
+      "release/ORIGINAL_SITE_RELEASE_TR.md": "d4413d7cff61d7c031f12c6e471d386d0c608c91ed0e7d1b9b9275c961307715",
       "release/original_client_smoke.py": "aa4b458b61f45cf6a2ef0e1ae5ab9ce89a4d7edbd00fe8ba4a58614ee2539148",
-      "chatgpt-satis-hazir/docs/ORIGINAL_12_RECOVERY_TR.md": "5717608bf6605e49a70f73279ed52202c2dc0d689a04a8aa386ed3156fed7fd3"
-    }
+      "chatgpt-satis-hazir/docs/ORIGINAL_12_RECOVERY_TR.md": "5717608bf6605e49a70f73279ed52202c2dc0d689a04a8aa386ed3156fed7fd3",
+      "website/original-12-snapshot/assets/index-BaRMt_G_.css": "1ce344595d72a98b2ea2f25037a44a4b7465748930050ad75bfaf41de0bdf647",
+      "website/original-12-snapshot/assets/index-uscommerce-attachments-456ae8f41624.js": "456ae8f4162465fd26c7fb2630bad8d8cd9edb9fe1dbc2b63098fc9b2fd51860",
+      "website/original-12-snapshot/index.html": "ffb19ef2f42878b9cdaa3d15a944215ae41c76e7ca097c0a5b979bc31ad109d7"
+    },
+    "ci_packaging": "Pinned original public site snapshot; explicit pinned public binary mirror; no Hostinger connection needed to prepare"
   }
 }

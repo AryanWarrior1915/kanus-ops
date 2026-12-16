@@ -172,6 +172,34 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(request.call_count, 1)
         download.assert_not_called()
 
+    def test_explicit_mirror_fetches_the_same_pinned_bytes_without_touching_origin(self):
+        data, distribution = self.download_fixture()
+        with mock.patch.object(release, "DISTRIBUTIONS", (distribution,)), \
+                mock.patch.object(release.urllib.request, "urlopen", return_value=io.BytesIO(data)) as fetch, \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(release.download_distribution(distribution, prefer_mirror=True), data)
+        self.assertEqual(fetch.call_count, 1)
+        request = fetch.call_args.args[0]
+        self.assertEqual(request.full_url, "https://github.com/AryanWarrior1915/kanus-ops/releases/download/"
+                         "candidate-20261216-34e01a57ae46/" + distribution.name)
+        self.assertFalse(request.has_header("Authorization"))
+
+    def test_explicit_mirror_does_not_hide_corruption_or_permission_denial(self):
+        data, distribution = self.download_fixture()
+        with mock.patch.object(release, "DISTRIBUTIONS", (distribution,)), \
+                mock.patch.object(release.urllib.request, "urlopen", return_value=io.BytesIO(data + b"changed")) as fetch, \
+                contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaisesRegex(release.ReleaseError, "distribution_checksum_mismatch"):
+            release.download_distribution(distribution, prefer_mirror=True)
+        self.assertEqual(fetch.call_count, 1)
+        denied = urllib.error.HTTPError("https://github.com/pinned-public-asset", 403, "suppressed", {}, None)
+        with mock.patch.object(release, "DISTRIBUTIONS", (distribution,)), \
+                mock.patch.object(release.urllib.request, "urlopen", side_effect=denied) as fetch, \
+                contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaisesRegex(release.ReleaseError, "^distribution_mirror_http_403$"):
+            release.download_distribution(distribution, prefer_mirror=True)
+        self.assertEqual(fetch.call_count, 1)
+
     def test_stale_main_cannot_publish(self):
         self.api.sha = "b" * 40
         with self.assertRaisesRegex(release.ReleaseError, "source_is_not_current_main"):

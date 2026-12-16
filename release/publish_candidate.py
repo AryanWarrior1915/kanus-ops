@@ -92,7 +92,7 @@ def verify_members(files, binary_sha256):
         raise ReleaseError("embedded_binary_identity_mismatch")
 
 
-def download_distribution(distribution):
+def download_distribution(distribution, prefer_mirror=False):
     """Read one pinned public archive; only transport failures permit a mirror."""
     if distribution not in DISTRIBUTIONS:
         raise ReleaseError("distribution_not_pinned")
@@ -101,7 +101,9 @@ def download_distribution(distribution):
         ("mirror", "https://github.com/" + REPOSITORY + "/releases/download/"
          + PINNED_DISTRIBUTION_MIRROR_TAG + "/" + distribution.name),
     )
-    for source, url in sources:
+    if prefer_mirror:
+        sources = tuple(reversed(sources))
+    for position, (source, url) in enumerate(sources):
         print(json.dumps({"distribution_download_source": source, "phase": "fetch"}), flush=True)
         request = urllib.request.Request(url, headers={"User-Agent": "KANUS-release-packager"})
         try:
@@ -111,11 +113,11 @@ def download_distribution(distribution):
             # HTTP rejection is not a transport failure, including auth/rate limits.
             raise ReleaseError("distribution_" + source + "_http_" + str(error.code)) from None
         except (urllib.error.URLError, TimeoutError):
-            if source == "primary":
+            if position == 0:
                 print(json.dumps({"distribution_download_source": source,
-                                  "phase": "network_error_using_pinned_mirror"}), flush=True)
+                                  "phase": "network_error_using_other_pinned_source"}), flush=True)
                 continue
-            raise ReleaseError("distribution_mirror_network_error") from None
+            raise ReleaseError("distribution_" + source + "_network_error") from None
         if len(data) > MAX_DISTRIBUTION_BYTES:
             raise ReleaseError("distribution_download_size")
         # Verification errors never select another source. Both archive and
@@ -198,7 +200,7 @@ def build_original_site_archive(root, output, source_sha):
     spec = importlib.util.spec_from_file_location("kanus_original_site_builder", root / "release/build_original_site.py")
     builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(builder)
-    snapshot = builder.load_snapshot()
+    snapshot = builder.load_snapshot(root / "website/original-12-snapshot")
     path = output / ("KANUS-original-12-site-" + source_sha[:12] + ".zip")
     with tempfile.TemporaryDirectory(prefix=".site-package-", dir=output) as directory:
         stage = pathlib.Path(directory) / "bundle"
@@ -223,7 +225,7 @@ def build_original_site_archive(root, output, source_sha):
                   "source_pins": details["source_pins"], "server_deployment_sent": False}
 
 
-def prepare(root, output, source_sha, ci=None, include_panel=False, include_original_site=False):
+def prepare(root, output, source_sha, ci=None, include_panel=False, include_original_site=False, prefer_mirror=False):
     snapshot = verify_checkout(root, source_sha)
     output.mkdir(parents=True, exist_ok=True)
     assets = []
@@ -232,7 +234,7 @@ def prepare(root, output, source_sha, ci=None, include_panel=False, include_orig
         if path.exists():
             data = path.read_bytes()
         else:
-            data = download_distribution(distribution)
+            data = download_distribution(distribution, prefer_mirror=prefer_mirror)
         if len(data) > MAX_DISTRIBUTION_BYTES:
             raise ReleaseError("distribution_download_size")
         verify_distribution(data, distribution)
@@ -394,6 +396,7 @@ def main():
     parser.add_argument("--output", type=pathlib.Path)
     parser.add_argument("--include-panel", action="store_true")
     parser.add_argument("--include-original-site", action="store_true")
+    parser.add_argument("--prefer-pinned-mirror", action="store_true")
     args = parser.parse_args()
     root = pathlib.Path(__file__).resolve().parents[1]
     sha = os.environ.get("SOURCE_SHA") or git(root, "rev-parse", "HEAD").decode().strip()
@@ -404,7 +407,7 @@ def main():
         api = GitHub(os.environ["GITHUB_TOKEN"])
         ci = verified_ci(api, sha)
     manifest, assets = prepare(root, args.output or root / "release-output", sha, ci,
-                              args.include_panel, args.include_original_site)
+                              args.include_panel, args.include_original_site, args.prefer_pinned_mirror)
     print(json.dumps(publish(api, manifest, assets) if api else {
         "prepared": True, "published": False, "channel": "prerelease", "commercial_ready": False,
         "assets": [p.name for p in assets]}, ensure_ascii=False))

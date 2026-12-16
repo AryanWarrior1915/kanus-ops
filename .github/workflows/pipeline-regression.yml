@@ -45,7 +45,7 @@ jobs:
           import os, pathlib
           from publish_candidate import DISTRIBUTIONS, download_distribution
           distribution = DISTRIBUTIONS[1]
-          (pathlib.Path(os.environ['RUNNER_TEMP']) / distribution.name).write_bytes(download_distribution(distribution))
+          (pathlib.Path(os.environ['RUNNER_TEMP']) / distribution.name).write_bytes(download_distribution(distribution, prefer_mirror=True))
           PY
       - name: Original .12 UI and unlicensed boundary; no model call
         run: python3 release/original_client_smoke.py --archive "$RUNNER_TEMP/US-panel-2026.11.06.12-attachments-linux-amd64-7107b16a32c7.tar.gz"

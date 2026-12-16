@@ -24,6 +24,13 @@ otomatik e-posta teslimi uydurmaz. Diğer JavaScript baytları korunur.
 Kaynaklardan biri değişmişse işlem durur. Hazırlayıcı otomatik yeni tabanı kabul
 etmez; güncel içerik ayrıca incelenip kimliği yeniden sabitlenmelidir.
 
+Bu aynı üç genel dosya `website/original-12-snapshot/` altında tam baytlarıyla
+korunur. Otomatik GitHub paketlemesi bu hash'i sabit kopyayı ağsız kullanır;
+GitHub çalıştırıcısının Hostinger'a bağlantı kurmasını gerektirmez. Bu, canlı
+dosyaların hâlâ aynı olduğunu varsaymaz: yükleme öncesi canlı hash kontrolü
+zorunlu kalır. Masaüstü indirmeleri CI'da aynı hash'li, sabit GitHub yayın
+aynasından alınır; kaynak seçimi hiçbir doğrulama veya ret kapısını kaldırmaz.
+
 ## Yerel hazırlama ve test
 
 `--output`, henüz bulunmayan **yerel paket dizini** olmalıdır; üst dizini hazır

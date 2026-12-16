@@ -9,6 +9,7 @@ import pathlib
 import re
 import subprocess
 import tarfile
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -193,7 +194,36 @@ def build_source_panel(root, output, source_sha):
                      "binaries": [{"name": name, "sha256": digest(body)} for name, body in binaries.items()]}
 
 
-def prepare(root, output, source_sha, ci=None, include_panel=False):
+def build_original_site_archive(root, output, source_sha):
+    spec = importlib.util.spec_from_file_location("kanus_original_site_builder", root / "release/build_original_site.py")
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    snapshot = builder.load_snapshot()
+    path = output / ("KANUS-original-12-site-" + source_sha[:12] + ".zip")
+    with tempfile.TemporaryDirectory(prefix=".site-package-", dir=output) as directory:
+        stage = pathlib.Path(directory) / "bundle"
+        details = builder.prepare(stage, snapshot)
+        if (details["commercial_ready"] is not False or details["desktop_binaries_changed"] is not False
+                or details["server_deployment_sent"] is not False or details["experimental_panel_included"] is not False):
+            raise ReleaseError("original_site_scope_changed")
+        with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for source in sorted(stage.rglob("*")):
+                if not source.is_file():
+                    continue
+                if source.is_symlink():
+                    raise ReleaseError("original_site_symlink")
+                info = zipfile.ZipInfo(source.relative_to(stage).as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+    return path, {"archive": path.name, "sha256": digest(path.read_bytes()),
+                  "original_product_version": "2026.11.06.12", "desktop_binaries_changed": False,
+                  "new_asset": details["new_asset"], "new_asset_sha256": details["new_asset_sha256"],
+                  "new_index_sha256": details["new_index_sha256"],
+                  "commercial_copy_changes": len(details["commercial_copy_changes"]),
+                  "source_pins": details["source_pins"], "server_deployment_sent": False}
+
+
+def prepare(root, output, source_sha, ci=None, include_panel=False, include_original_site=False):
     snapshot = verify_checkout(root, source_sha)
     output.mkdir(parents=True, exist_ok=True)
     assets = []
@@ -215,6 +245,10 @@ def prepare(root, output, source_sha, ci=None, include_panel=False):
     if include_panel:
         package, rebuilt = build_source_panel(root, output, source_sha)
         assets.append(package)
+    original_site = None
+    if include_original_site:
+        package, original_site = build_original_site_archive(root, output, source_sha)
+        assets.append(package)
     date = git(root, "show", "-s", "--format=%cs", source_sha).decode().strip()
     tag = "candidate-" + date.replace("-", "") + "-" + source_sha[:12]
     manifest = {
@@ -223,6 +257,7 @@ def prepare(root, output, source_sha, ci=None, include_panel=False):
         "cloud_source_sha256": snapshot["cloud_source_sha256"],
         "desktop_binaries_rebuilt": bool(rebuilt), "original_distributions_rebuilt": False, "commercial_ready": False,
         "source_panel": rebuilt,
+        "original_site_update": original_site,
         "full_published_windows_source_recovered": False,
         "acceptance": {"windows": "USER_MANUAL_REPORT_ONLY", "live_model_and_project": "HISTORICAL_PASS",
                        "payment_webhook_smtp": "NOT_VERIFIED", "live_image_gpu": "NOT_TESTED"},
@@ -314,6 +349,12 @@ def publish(api, manifest, assets):
                  "Lisans kaydı, metin ekleri, dosya inceleme/uygulama ve HTTP MCP/uygulama profilleri içerir. "
                  "Windows native birim testleri ve tarayıcı fixture'ları CI kapsamındadır; "
                  "yeni Windows GUI ve gerçek model/ödeme kabulü henüz doğrulanmadı.")
+    if manifest.get("original_site_update"):
+        body += ("\n\n**Özgün .12 sitesi için düzeltme paketi:** `"
+                 + manifest["original_site_update"]["archive"]
+                 + "`. Mevcut arayüz ve özgün .12 indirmeleri korunur; dört dilde yalnız 12 ticari metin düzeltilir. "
+                 "Yeni JS önce, kök HTML sonra yüklenir; geri dönüş dosyaları pakettedir. "
+                 "Hostinger canlı site yüklemesi yapılmadı; masaüstü ikilileri değiştirilmedi.")
     if existing and (existing.get("target_commitish") != source_sha or existing.get("prerelease") is not True):
         raise ReleaseError("existing_release_identity_mismatch")
     tag_ref = api.request("GET", "/git/ref/tags/" + tag)
@@ -352,6 +393,7 @@ def main():
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--output", type=pathlib.Path)
     parser.add_argument("--include-panel", action="store_true")
+    parser.add_argument("--include-original-site", action="store_true")
     args = parser.parse_args()
     root = pathlib.Path(__file__).resolve().parents[1]
     sha = os.environ.get("SOURCE_SHA") or git(root, "rev-parse", "HEAD").decode().strip()
@@ -361,7 +403,8 @@ def main():
             raise ReleaseError("github_release_identity_missing")
         api = GitHub(os.environ["GITHUB_TOKEN"])
         ci = verified_ci(api, sha)
-    manifest, assets = prepare(root, args.output or root / "release-output", sha, ci, args.include_panel)
+    manifest, assets = prepare(root, args.output or root / "release-output", sha, ci,
+                              args.include_panel, args.include_original_site)
     print(json.dumps(publish(api, manifest, assets) if api else {
         "prepared": True, "published": False, "channel": "prerelease", "commercial_ready": False,
         "assets": [p.name for p in assets]}, ensure_ascii=False))

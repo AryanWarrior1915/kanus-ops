@@ -29,6 +29,26 @@ permissions:
   contents: read
 
 jobs:
+  original-panel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: release
+      - name: Download and verify the original .12 Linux distribution
+        env:
+          PYTHONPATH: release
+        run: |
+          python3 - <<'PY'
+          import os, pathlib
+          from publish_candidate import DISTRIBUTIONS, download_distribution
+          distribution = DISTRIBUTIONS[1]
+          (pathlib.Path(os.environ['RUNNER_TEMP']) / distribution.name).write_bytes(download_distribution(distribution))
+          PY
+      - name: Original .12 UI and unlicensed boundary; no model call
+        run: python3 release/original_client_smoke.py --archive "$RUNNER_TEMP/US-panel-2026.11.06.12-attachments-linux-amd64-7107b16a32c7.tar.gz"
   panel-native:
     strategy:
       fail-fast: false

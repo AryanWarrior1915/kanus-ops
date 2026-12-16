@@ -122,18 +122,18 @@
     "change": "Honor image admission denials, record EXE source evidence, and add verified candidate publication",
     "imported_hashes_are_historical": true,
     "current_changed_files_sha256": {
-      "README.md": "50407d1508e667df5da0fd1aac0bba30afb522856e8c6d2bc9b84971c05a7ec7",
+      "README.md": "b94ac10fe60d33b6d9c535eaa8c3af6a0791158771706e68a3755ed5d282f5f8",
       "chatgpt-satis-hazir/imageapi/imageapi.go": "d945d4be61252017ebd629ea3580a89a8a2856aa2c041840daeab8954b9d0e1c",
       "chatgpt-satis-hazir/imageapi/imageapi_test.go": "07c5943ad8f538f93d0f4438ef771a77b2ff6ffce229c5a098a461b45e763577",
       "chatgpt-satis-hazir/imageapi/admission_test.go": "8f734e022ac097c0e7f72467558ece70c633fb1b3d96414df9cd38d4c1178ef1",
       "chatgpt-satis-hazir/docs/IMAGE_ADMISSION_FIX_20261216.md": "5e33d20abd0f492b1131e072b091d4f5b977cb2d41bbe53df273b1b2d54d668c",
       "chatgpt-satis-hazir/docs/PANEL_SOURCE_AUDIT_20261216.json": "2410a0a874ff2db942b26ee302e115021c9c81d1b7e5d2a7976cb3ac82ee7690",
       ".gitignore": "5a0ba4d70fe740728e6f2050f70ce2ee6d38e8390f83b96a8b2eb87dc4ba6e14",
-      ".github/workflows/pipeline-regression.yml": "b0775702a874daa172b9f8beed80c1bd44a4a3ab283f2dfe9cbea6ff93e7f524",
-      ".github/workflows/release-candidate.yml": "adeebec67a1e3d778af19f3e743d765df34c048ca4f23ab7d0eacb0935fd23d8",
-      "release/publish_candidate.py": "34c68903f35ed92e17c1131ca0c931f4831ddf124c3db643d7de0795cc2a9e50",
+      ".github/workflows/pipeline-regression.yml": "3a755666a2aa228e396b5193be48b153b25b0582b2ad4799f5a7a117a74ffd4a",
+      ".github/workflows/release-candidate.yml": "8673e5cd2c31c3f5cdd88f9f998223a18c13ed0ad686fae83412bbe72d7acc3c",
+      "release/publish_candidate.py": "ed618e62597ff761fb6e0c7da4f01fd7a26e431653d70aa3358743df81219dac",
       "release/test_publish_candidate.py": "658ea217032e325e0ab2f4f9cfa7eceee826c403daf962d84f903dafce2cfd10",
-      "release/README_TR.md": "ee346ef0ba557ec0a9e1ed0676f5ade79911f3e2c4e5bf3c08144c39fb82a201"
+      "release/README_TR.md": "6de32a86ff532dcd6fd60d16180e1ac261a01fb42142ed44c95f6b03fbedd090"
     },
     "cloud_vps_snapshot_changed": false,
     "runtime_policy_changed": false,
@@ -190,11 +190,24 @@
     "runtime_policy_changed": false,
     "files_sha256": {
       "website/download-page.html": "4a0836a802a7ba94544fa1415a2ee46cedfd93bf159f90739ce153da10dbba2a",
-      "website/PUBLICATION.json": "441945a88c8a7374e2e1cd5584f767c303b05bb20df5b07a157e0a7a24fa9b8b",
+      "website/PUBLICATION.json": "4f7909c83edf0e3fcda974b1fb28e2123dd8870df66064b90ff67d7dcb917213",
       "release/build_site_distribution.py": "9ae379e6bbe70108a5a6b70a0002be46d0c64c8096b7d744be4dd639d2b5a5c1",
       "release/test_site_distribution.py": "c61959f2d1090a6183a49d3aeb0b191de2cbde7bd526213545327ac3f8776911",
       "release/SITE_PUBLISH_TR.md": "6405ccd2cd88a3a469c45bead665fdd233d5bcb11bb3c843a8fa54b8d92e1be1"
     },
     "primary_distribution": "Original Version 2026.11.06.12"
+  },
+  "original_12_development": {
+    "baseline": "Original published 2026.11.06.12 attachments-connections",
+    "desktop_rebuilt": false,
+    "original_source_build": "BLOCKED_missing_licensesrv_Store_Mail_Plan",
+    "original_site_patch": "PREPARED_NOT_DEPLOYED",
+    "files_sha256": {
+      "release/build_original_site.py": "da0695674d644b203be049ec3786beb03da1280abfe09ef39dd2def383a4d800",
+      "release/test_original_site.py": "a4cb0a5ab2e486a6182a9a7e514980953c070e0acbf08cc23b7657fd7a621f41",
+      "release/ORIGINAL_SITE_RELEASE_TR.md": "497df24b260fb2d8dc2444666cfa792ecc3357d15d06aa0a16a8802f1f4e6aba",
+      "release/original_client_smoke.py": "aa4b458b61f45cf6a2ef0e1ae5ab9ce89a4d7edbd00fe8ba4a58614ee2539148",
+      "chatgpt-satis-hazir/docs/ORIGINAL_12_RECOVERY_TR.md": "5717608bf6605e49a70f73279ed52202c2dc0d689a04a8aa386ed3156fed7fd3"
+    }
   }
 }

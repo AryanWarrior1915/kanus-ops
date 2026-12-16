@@ -18,6 +18,13 @@ Kullanıcının mevcut Version 2026.11.06.12'yi temel alma düzeltmesiyle otomat
 yayın `--include-panel` kullanmaz. Yeni kaynak paneli yalnız açıkça seçilen
 deneysel derleme seçeneğidir; özgün .12'nin uyumlu güncellemesi sayılmaz.
 
+Otomatik yayında `--include-original-site` açıktır: özgün .12 arayüzü için
+12 ticari metin düzeltmesi ve geri dönüş dosyaları ayrı ZIP olarak eklenir.
+Hostinger canlı dosya yüklemesi veya yeni masaüstü sürümü anlamına gelmez.
+Kaynak dosyaları değişmişse sabit hash kontrolü yayını durdurur.
+`original-panel` CI işi gerçek özgün Linux ikilisinin sürüm/arayüz ve lisanssız
+ek yükleme engelini kontrol eder; model/ücretli müşteri testi yapmaz.
+
 Yerelde yalnız paket hazırlamak için temiz, commit edilmiş checkout'ta:
 
 ```sh

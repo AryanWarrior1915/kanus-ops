@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-16T12:19:19.112439+00:00",
+  "checked_utc": "2026-12-16T12:55:14.503403+00:00",
   "user_publication_approval_received": true,
   "download_page": {
     "url": "https://shop.kanus.org/pages/kanus-panel-indir",
@@ -24,11 +24,15 @@
   "main_site": {
     "url": "https://kanus.org",
     "new_panel_deployed": false,
-    "reason": "No configured authenticated VPS or site deployment connection",
+    "reason": "No connected Hostinger shared-hosting file/TUS or authenticated File Manager capability",
     "old_downloads_preserved": true,
     "root_frontend_links_still_previous_panel": false,
     "static_bundle_prepared": true,
-    "root_frontend_links_original_2026_11_06_12": true
+    "root_frontend_links_original_2026_11_06_12": true,
+    "hosting_type": "Shared Hostinger static/PHP hosting; historical report retained",
+    "hosting_separate_from_api_vps": true,
+    "original_site_correction_prepared": true,
+    "original_site_correction_scope": "Exactly12commercecopyJSONvalues; original.12downloads/UIpreserved"
   },
   "shop_policies": {
     "published": false,

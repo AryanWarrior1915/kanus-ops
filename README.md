@@ -17,6 +17,18 @@ yeniden derleyip mevcut sürümün yerine koymaz. Özgün .12 çalışma ağacı
 eşleştirilmeden yeni kaynak paneli .12'nin devamı veya nihai ticari sürüm diye
 sunulmaz. Yeni istemcinin kaynakları deneysel çalışma olarak korunur.
 
+Eski kamu deposundaki `.12` kaynakları alt paketleriyle geri alınıp gerçek
+masaüstü derlemesi denendi; `licensesrv` içindeki eksik `Store/Mail/Plan`
+tanımlarında durdu. [Somut kaynak/derleme bulgusu](chatgpt-satis-hazir/docs/ORIGINAL_12_RECOVERY_TR.md)
+eski arşivin güvenlik filtresi nedeniyle eksik olduğunu kendi belgesiyle gösterir.
+Yayımlanmış özgün Linux uygulaması için ayrı [sürüm/arayüz ve lisanssız işlem
+sınırı kontrolü](release/original_client_smoke.py) eklendi.
+
+Mevcut site için [noktasal ticari metin düzeltmesi](release/ORIGINAL_SITE_RELEASE_TR.md)
+özgün .12 indirmelerini korur. Site paylaşımlı Hostinger hosting'indedir;
+API VPS'sinden farklıdır. Paket GitHub yayınına eklenir, yetkili hosting dosya
+bağlantısı olmadan kanus.org kökü değiştirilmez.
+
 ## Yeni kaynak paneli
 
 [Yeni Windows/Linux istemcisi](panel/README_TR.md) bu depoda tam kaynaklarıyla

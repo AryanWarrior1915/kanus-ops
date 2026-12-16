@@ -70,9 +70,20 @@ hesap `u346856246`, sipariş `1010284397`, tarihsel kök
 hosting kaydı üzerinden yeniden doğrulanmadan kullanılmamalıdır.**
 
 Arşivdeki `GLOBAL_SITE_UPLOAD_20261108.md`, başarılı yöntemi Hostinger
-`hosting_files_generate-upload-url` ve TUS yüklemesi olarak kaydeder. Bu oturumda
-Hostinger hosting/TUS bağlantı aracı sunulmuyor; yalnız Hostinger Mail aracı
-hosting dosyası yükleyemez. Hazırlayıcı anahtar aramaz veya yeni bağlantı açmaz.
+`hosting_files_generate-upload-url` ve TUS yüklemesi olarak kaydeder. Resmî
+`@hostinger/mcp` 11.4.3 bu Cloud ortamına kuruldu ve
+`hostinger-web-hosting` adıyla MCP yapılandırmasına eklendi. Yerel protokol
+el sıkışması ve yedi araç doğrulandı. Bu kurulum hesap erişimini kanıtlamaz:
+Hostinger OAuth girişi ve `hosting_websites_list` ile hedef hesap doğrulaması
+tamamlanmadan yükleme yapılmaz. Hostinger Mail ayrı bağlantıdır; hosting
+dosyası yükleyemez. Parola veya API anahtarı depoya ya da sohbet çıktısına
+konmaz; resmî istemci OAuth kimlik bilgisini kendi güvenli önbelleğinde tutar.
+
+Resmî kaynaklar: [Hostinger MCP](https://github.com/hostinger/mcp),
+[Hostinger API](https://developers.hostinger.com/). Yükleme yetkisi yalnız
+doğrulanmış `kanus.org` kaydı için alınır. TUS yolu zaten `public_html` köküne
+göredir; başına tekrar `public_html/` eklenmez. Yetki başlıkları başka adrese
+yönlendirilmez. Siteyi tümden değiştiren `hosting_deploy` kullanılmaz.
 
 Yetkili hosting oturumunda uygulanacak sıra:
 

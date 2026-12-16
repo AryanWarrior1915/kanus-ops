@@ -36,6 +36,15 @@ tam kaynak kurtarılmış gibi sunulmadı. Gereken, özgün çalışma ağacın�
 temizlenmiş eksik kaynaklarıdır; çalışma lisansı, sunucu sırrı veya özel anahtar
 gerekli kaynak girdisi değildir.
 
+Sitede genel erişime açık `https://kanus.org/downloads/US-kaynak.zip` arşivi de
+16 Aralık 2026'da bağımsız indirildi: 125339 bayt, SHA256
+`4db233bfe3c5e45edfdc4aae9e06e8245708822fcddab6c92734ee84147ac74a`.
+Arşivde 47 dosya ve `kiyas/term` altında 41 Go dosyası bulunur. Bunların 13'ü
+geri alınan v12 ağacındaki karşılıklarıyla aynı baytlardır; tam `.12`
+attachments kaynak yedeği olarak kabul edilmedi. `Store`, `Mail`, `Plan`,
+`Config` tür tanımları bu arşivde de bulunmadı. Arşiv içindeki lisans veya
+anahtar olabilecek değerler rapora taşınmadı.
+
 ## Özgün uygulamada yapılan yerel kontrol
 
 SHA256'sı doğrulanan gerçek Linux ikilisi ayrı HOME/proje dizininde
@@ -56,6 +65,8 @@ diğer JavaScript baytları korunur. Geri dönüş dosyaları pakettedir. Otomat
 yayın bu paketi ayrı ZIP olarak ekler; masaüstü sürümünü değiştirmez.
 
 Site Hostinger paylaşımlı web hosting'indedir; model/API VPS'si ayrı sistemdir.
-Bu oturumda hosting dosyası/TUS veya yetkili dosya yöneticisi bağlantısı yoktur.
-Hazır paket canlı Hostinger yayını yapılmış sayılmaz. Kaynak ve ödeme/webhook/
-e-posta kabulü tamamlanmadan `commercial_ready` açılmaz.
+Bu Cloud ortamında resmî Hostinger hosting MCP istemcisi kuruldu; yerel protokol
+ve MCP kaydı doğrulandı. Hesap sahibinin OAuth girişi ve canlı hosting kaydı
+okuması tamamlanmadan dosya yükleme yetkisi doğrulanmış sayılmaz. Hazır paket
+canlı Hostinger yayını yapılmış sayılmaz. Kaynak ve ödeme/webhook/e-posta kabulü
+tamamlanmadan `commercial_ready` açılmaz.

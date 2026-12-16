@@ -48,3 +48,8 @@ Diğer VPS, CPU ve Go test komutları
 CI model çağrısı, GPU başlatma veya canlı kurulum yapmaz. Transport ikilisi ve
 model ağırlıkları Git'e alınmaz; gereken transport'un ayrı doğrulama akışı
 [pipeline belgesinde](chatgpt-satis-hazir/pipeline/README_CURRENT_TR.md) açıklanır.
+
+Sonraki [görsel API kaynak izni düzeltmesi](chatgpt-satis-hazir/docs/IMAGE_ADMISSION_FIX_20261216.md),
+sıfır bütçe ve olumsuz oturum kararının izin olarak yorumlanmasını önler.
+Bu değişiklik 13 ana Go testi ve altı ret senaryosuyla doğrulandı; canlı çalışma
+politikası değişmedi. İlk aktarımın yukarıdaki test kaydı tarihsel olarak korunur.

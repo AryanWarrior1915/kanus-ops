@@ -1,0 +1,60 @@
+{
+  "observed_utc": "2026-12-16T10:34:08.691300+00:00",
+  "artifact_url": "https://kanus.org/downloads/US-panel-2026.11.06.12-attachments-windows-amd64-7a826392097b.exe",
+  "artifact_sha256": "7a826392097bb2de86819c081a8b2610467780efb1e61540592afb5816bc9917",
+  "artifact_bytes": 14245376,
+  "inspection_method": "Verified SHA256, then go version -m; Windows binary not executed",
+  "vcs": {
+    "vcs": "git",
+    "vcs.revision": "1597cffaf30952e1bc0e227333d21bf1861b110b",
+    "vcs.time": "2026-11-08T02:06:49Z",
+    "vcs.modified": "true"
+  },
+  "platform": {
+    "GOOS": "windows",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0"
+  },
+  "official_download_page": {
+    "url": "https://kanus.org/downloads/",
+    "status": 200,
+    "links": [
+      "https://kanus.org/downloads/US-panel-2026.11.06.12-attachments-linux-amd64-7107b16a32c7.tar.gz",
+      "https://kanus.org/downloads/US-panel-2026.11.06.12-attachments-windows-amd64-7a826392097b.exe",
+      "https://kanus.org/downloads/US-panel-2026.11.06.12-attachments-windows-amd64-7a826392097b.zip"
+    ],
+    "bounded_bytes": 1540
+  },
+  "conclusion": "The published EXE identifies commit 1597cffaf30952e1bc0e227333d21bf1861b110b with uncommitted modifications. That commit alone cannot establish or reproduce the complete source used for this binary.",
+  "source_recovered": false,
+  "search_limits": "The observed download page lists binary packages only. Empty code-search results are not proof that no other source copy exists.",
+  "next_required_input": "A retained working-tree copy or source archive containing the modifications used for the published attachments build.",
+  "windows_distribution_zip": {
+    "url": "https://kanus.org/downloads/US-panel-2026.11.06.12-attachments-windows-amd64-7a826392097b.zip",
+    "sha256": "aaa83fc46dbdec52e58a7ffc1214a5b268cd1996411dab5f71437205b938e9c0",
+    "entries": [
+      "US-panel.exe",
+      "OKU_TR.txt",
+      "LICENSES/github.com_aymanbagabas_go-osc52_v2_LICENSE",
+      "LICENSES/github.com_charmbracelet_colorprofile_LICENSE",
+      "LICENSES/github.com_charmbracelet_lipgloss_LICENSE",
+      "LICENSES/github.com_charmbracelet_x_ansi_LICENSE",
+      "LICENSES/github.com_charmbracelet_x_cellbuf_LICENSE",
+      "LICENSES/github.com_charmbracelet_x_term_LICENSE",
+      "LICENSES/github.com_jchv_go-webview2_LICENSE",
+      "LICENSES/github.com_jchv_go-winloader_LICENSE.md",
+      "LICENSES/github.com_lucasb-eyer_go-colorful_LICENSE",
+      "LICENSES/github.com_mattn_go-isatty_LICENSE",
+      "LICENSES/github.com_mattn_go-runewidth_LICENSE",
+      "LICENSES/github.com_muesli_termenv_LICENSE",
+      "LICENSES/github.com_rivo_uniseg_LICENSE.txt",
+      "LICENSES/github.com_xo_terminfo_LICENSE",
+      "LICENSES/golang.org_x_sys_LICENSE",
+      "LICENSES/golang.org_x_term_LICENSE",
+      "LICENSES/Go_LICENSE"
+    ],
+    "go_source_entries": [],
+    "published_exe_identity_matches": true,
+    "archive_extracted": false
+  }
+}

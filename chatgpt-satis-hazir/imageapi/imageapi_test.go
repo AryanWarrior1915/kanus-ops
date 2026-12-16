@@ -103,7 +103,7 @@ func TestAuthAndUseKind(t *testing.T) {
 
 func TestPendingRateTableDoesNotCharge(t *testing.T) {
 	s := New(Options{Directory: subDir(), Snapshot: EngineSnapshot{
-		State: "IMAGE_READY", SlotReady: true, ModelStaged: map[string]bool{"klein": true}, MaxUptimeOK: true,
+		State: "IMAGE_READY", SlotReady: true, ModelStaged: map[string]bool{"klein": true}, MaxUptimeOK: true, DailyLeftSec: 3600,
 	}, Generator: fixtureGen})
 	rec := doPOST(t, s, `{"prompt":"yağmur"}`, authIdem())
 	if rec.Code != 503 || !strings.Contains(rec.Body.String(), "reservation_failed") || !strings.Contains(rec.Body.String(), "rate_table_pending") {
@@ -115,7 +115,7 @@ func TestModelNotStagedWhenRatesPresent(t *testing.T) {
 	s := New(Options{
 		Directory: subDir(),
 		Rates:     map[RateKey]int{{"klein", "1024x1024"}: 3}, // test fixture only; not a product tariff
-		Snapshot:  EngineSnapshot{State: "COLD", ModelStaged: map[string]bool{"klein": false, "schnell": false}},
+		Snapshot:  EngineSnapshot{State: "COLD", ModelStaged: map[string]bool{"klein": false, "schnell": false}, DailyLeftSec: 3600},
 	})
 	rec := doPOST(t, s, `{"prompt":"yağmur"}`, authIdem())
 	if rec.Code != 503 || !strings.Contains(rec.Body.String(), "model_not_staged") {
@@ -128,7 +128,7 @@ func TestWarmSync200AndDownload(t *testing.T) {
 		Directory: subDir(),
 		Rates:     map[RateKey]int{{"klein", "1344x768"}: 3}, // test fixture only
 		Snapshot: EngineSnapshot{
-			State: "IMAGE_READY", SlotReady: true, MaxUptimeOK: true,
+			State: "IMAGE_READY", SlotReady: true, MaxUptimeOK: true, DailyLeftSec: 3600,
 			ModelStaged: map[string]bool{"klein": true},
 		},
 		Generator: fixtureGen,
@@ -209,7 +209,7 @@ func TestIdempotencyReplayAndConflict(t *testing.T) {
 		Directory: subDir(),
 		Rates:     map[RateKey]int{{"klein", "1024x1024"}: 2},
 		Snapshot: EngineSnapshot{
-			State: "IMAGE_READY", SlotReady: true, MaxUptimeOK: true,
+			State: "IMAGE_READY", SlotReady: true, MaxUptimeOK: true, DailyLeftSec: 3600,
 			ModelStaged: map[string]bool{"klein": true},
 		},
 		Generator: fixtureGen,
@@ -237,7 +237,7 @@ func TestCold202RecordsBootIntentWithoutGPU(t *testing.T) {
 		Directory:      subDir(),
 		Rates:          map[RateKey]int{{"klein", "1024x1024"}: 2},
 		AcceptColdSwap: true,
-		Snapshot:       EngineSnapshot{State: "COLD", ModelStaged: map[string]bool{"klein": true}},
+		Snapshot:       EngineSnapshot{State: "COLD", ModelStaged: map[string]bool{"klein": true}, DailyLeftSec: 3600},
 		OnBootIntent:   func(id string) { intents = append(intents, id) },
 	})
 	rec := doPOST(t, s, `{"prompt":"cold"}`, authIdem())
@@ -292,7 +292,7 @@ func TestRetentionDoesNotDelete(t *testing.T) {
 		Directory: subDir(),
 		Rates:     map[RateKey]int{{"klein", "1024x1024"}: 1},
 		Snapshot: EngineSnapshot{
-			State: "IMAGE_READY", SlotReady: true, MaxUptimeOK: true,
+			State: "IMAGE_READY", SlotReady: true, MaxUptimeOK: true, DailyLeftSec: 3600,
 			ModelStaged: map[string]bool{"klein": true},
 		},
 		Generator: fixtureGen,

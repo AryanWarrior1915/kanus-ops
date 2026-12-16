@@ -85,8 +85,8 @@ type EngineSnapshot struct {
 	State        string // e.g. COLD, IMAGE_READY
 	ModelStaged  map[string]bool
 	SlotReady    bool
-	DailyLeftSec int
-	MaxUptimeOK  bool
+	DailyLeftSec int  // <= 0 denies new work; supplied by the admission authority
+	MaxUptimeOK  bool // IMAGE_READY must retain the authority's decision
 }
 
 // Generator produces encoded image bytes. The default is nil (no GPU).
@@ -173,12 +173,6 @@ func New(opt Options) *Server {
 	}
 	if opt.Snapshot.State == "" {
 		opt.Snapshot.State = "COLD"
-	}
-	if opt.Snapshot.DailyLeftSec == 0 {
-		opt.Snapshot.DailyLeftSec = 3600
-	}
-	if !opt.Snapshot.MaxUptimeOK && opt.Snapshot.State == "IMAGE_READY" {
-		opt.Snapshot.MaxUptimeOK = true
 	}
 	key := make([]byte, 32)
 	_, _ = rand.Read(key)
@@ -347,7 +341,7 @@ func (s *Server) postImage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if s.snap.DailyLeftSec < 0 {
+	if s.snap.DailyLeftSec <= 0 {
 		s.mu.Unlock()
 		retry := 3600
 		s.writeErr(w, http.StatusServiceUnavailable, "not_ready", "Günlük runtime yetersiz", "", "daily_runtime", &retry)

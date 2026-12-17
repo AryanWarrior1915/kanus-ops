@@ -40,6 +40,10 @@ kapasitesi de model isteğinin metin sınırıyla aynı ölçü değildir.
   korunmuş `pinned/v12` ağacı gerçek attachments çalışma ağacı değil. Tam kaynak
   kurtarılmadan yeni özgün .12 ikilisinin yeniden üretilebilir olduğu iddia
   edilmez.
+  Göreve özel root erişimi kullanıcı tarafından onaylandı; geçici anahtar
+  eklendi ve bağlantı girişimi sonrasında kaldırıldı. Mevcut Cloud ortamında
+  TCP/SSH çıkışı kapalı olduğundan kaynak yedeğine buradan bağlanılamadı.
+  Hostinger'ın mevcut VPS terminalinden salt okunur kaynak yolu çıktısı gerekir.
 - **Ücretli uçtan uca akış:** amaçlanan müşteri yolu üzerinden sınırlı lisans,
   kredi rezervasyonu, başarılı/başarısız akış sonrası hesaplaşma, yinelenen
   istekte çift kesintinin önlenmesi ve bakiye geri okuması doğrulanmalı.

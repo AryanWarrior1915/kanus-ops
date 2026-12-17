@@ -86,5 +86,12 @@
     "prices_skus_status_entitlements_preserved": true,
     "credit_product_token_terms_changed": false
   },
-  "owner_model_proof_is_paid_customer_proof": false
+  "owner_model_proof_is_paid_customer_proof": false,
+  "operator_source_probe": {
+    "url": "https://kanus.org/downloads/kanus-source-discovery-df556e4d3cba.txt",
+    "sha256": "df556e4d3cbade9fd9399e6909b5db8853fbf05511f67cd99e3de131fa0f7ea1",
+    "public_download_verified": true,
+    "writes_to_operator_server": false,
+    "client_binaries_changed": false
+  }
 }

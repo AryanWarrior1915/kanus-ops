@@ -88,10 +88,31 @@ Bu kontrol sırasında aynı dosyalar yeniden yüklenmedi. Kayıt
 `website/PUBLICATION.json` içindedir; site yayını yeni EXE üretildiği anlamına
 gelmez.
 
-Tam kaynak yedeğini API VPS'sinde aramak için oluşturulan görev anahtarını root
-hesabına ekleme işlemi, otomatik onay denetimince açık ve özel yetkilendirme
-gerekçesiyle reddedildi. VPS'ye anahtar eklenmedi ve bu karar başka yoldan
-aşılmadı. Kaynak ve ödeme/webhook/e-posta kabulü tamamlanmadan
-`commercial_ready` açılmaz. Özellikle mevcut `/kanus-go` köprüsü
+Tam kaynak yedeğini API VPS'sinde aramak için görev anahtarını root hesabına
+ekleme işlemi ilk aşamada otomatik onay denetimince reddedildi. Hedefi ve anahtar
+kimliğini belirten soruya kullanıcının verdiği onay ayrıca doğrulandıktan sonra
+aynı işlem kabul edildi. Görev anahtarı eklendi; mevcut iki anahtar korundu.
+
+Ancak canlı Cloud ağ politikası `tcp.enabled=false` gösterdi: bu ortamda HTTP
+erişimi açık, TCP/SSH çıkışı kapalı ve yapılandırılmış VPN yok. Doğrudan SSH
+kurulamadığı için VPS'nin SSH servisinin durumu bu ortamdan doğrulanmış sayılmaz.
+VPS yeniden başlatılmadı, güvenlik duvarı veya işletim sistemi değiştirilmedi.
+Kullanılamayan görev anahtarı kaldırıldı ve kalan iki anahtar geri okumayla
+doğrulandı. Bu sınır ara sunucu veya dolaylı tünel ile aşılmadı.
+
+Eski kamu deposunun yayın, etiket ve Actions arşivlerinde ek kaynak paketi
+bulunmadı. Paylaşımlı hosting'de altı dosya yedeğinin metadata'sı görüldü; mevcut
+API yedek içeriğini gezemiyor. Canlı dosyaların üzerine geri yükleme yapılmadı;
+yedeklerde kaynak bulunmadığı iddia edilmez.
+
+VPS'nin mevcut Hostinger terminalinde
+`python3 release/find_original_sources.py --roots /opt /srv /root /workspace /var/backups`
+ile kaynak adaylarının yolları bulunabilir. Araç yalnız sınırlı `go.mod`
+metnini ve dosya metadata'sını okur; kaynakları çalıştırmaz, yazmaz veya
+kimlik bilgilerini raporlamaz. Kapsam ve zaman sınırları nedeniyle bulunamayan
+bir aday, tüm yedeklerde kaynak bulunmadığı anlamına gelmez.
+
+Kaynak ve ödeme/webhook/e-posta kabulü tamamlanmadan `commercial_ready` açılmaz.
+Özellikle mevcut `/kanus-go` köprüsü
 `unlimited=true` yönetici lisansını gerektirir; bu kanaldaki başarılı model
 testi ücretli sınırlı lisansın kabulünü veya kredi hesaplaşmasını doğrulamaz.

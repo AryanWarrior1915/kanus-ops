@@ -221,7 +221,8 @@
       "release/original_source_inventory.json": "282daa021f6b5226665766e368779cfce29e200918aee32c92d29bba8241766b",
       "release/test_original_source.py": "25b82626fe213cd1d777a1ba6f16dbf7d28661870313867deabc4ad0f6f6e3f6",
       "release/verify_original_site.py": "0d38695ab630dc212d34840c050ded327df7c36e61e592fe2c3ab87068916d84",
-      "release/test_verify_original_site.py": "b15f75a02337cef59188090b6fe9974e016ce04d728e2aad0a62e4ddb7809c83"
+      "release/test_verify_original_site.py": "b15f75a02337cef59188090b6fe9974e016ce04d728e2aad0a62e4ddb7809c83",
+      ".github/workflows/pipeline-regression.yml": "73d44893dd8519eaede638f9f7d42eda3dea5799b7ff4710417c78380b7b902b"
     },
     "ci_packaging": "Pinned original public site snapshot; explicit pinned public binary mirror; no Hostinger connection needed to prepare",
     "observed_source_path_union_linux_windows": 68,
@@ -233,7 +234,8 @@
     "present_required_files_in_pinned_v12": 47,
     "missing_required_files_in_pinned_v12": 21,
     "public_site_verifier": "release/verify_original_site.py",
-    "current_release_unit_tests_passed": 51
+    "current_release_unit_tests_passed": 51,
+    "release_tests_in_sparse_checkout": "51 PASS with release/ and website/original-12-snapshot only"
   },
   "commercial_audit": {
     "report": "chatgpt-satis-hazir/docs/COMMERCIAL_RELEASE_AUDIT_TR.md",

@@ -1,0 +1,22 @@
+{
+  "public_product_checks": [
+    {
+      "product_id": "gid://shopify/Product/15424693010660",
+      "http_status": 200,
+      "public_description_matches_proposed": true,
+      "public_description_sha256": "0ceff7097862ce50abebbc5f58a72a7ef37660dbb3aaae6d0604a99eb6cc1e90",
+      "ten_minute_claim_present": false,
+      "variants_sku_prices_unchanged": true,
+      "publicly_available": true
+    },
+    {
+      "product_id": "gid://shopify/Product/15424693108964",
+      "http_status": 200,
+      "public_description_matches_proposed": true,
+      "public_description_sha256": "28b162e5b5d47d625080fd6647a4b960f96678a5d4559a3677059fe38952e7c6",
+      "ten_minute_claim_present": false,
+      "variants_sku_prices_unchanged": true,
+      "publicly_available": true
+    }
+  ]
+}

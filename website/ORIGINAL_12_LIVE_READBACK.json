@@ -1,0 +1,119 @@
+{
+  "http": {
+    "schema_version": 1,
+    "checked_utc": "2026-12-17T16:07:37.209261+00:00",
+    "origin": "https://kanus.org",
+    "scope": "Public HTTPS route and asset byte identities only",
+    "public_site_acceptance": "PASS",
+    "source_snapshot_pinned": true,
+    "new_asset": "/assets/index-uscommerce-release12-265beadacd8d.js",
+    "routes": [
+      {
+        "path": "/",
+        "expected_sha256": "78aac6c9620370af4fd481d4b8f09786e6395d4b1f0fe84cc8c103ad6ea66d14",
+        "http_status": 200,
+        "bytes_observed": 1603,
+        "sha256": "78aac6c9620370af4fd481d4b8f09786e6395d4b1f0fe84cc8c103ad6ea66d14",
+        "matches_expected": true
+      },
+      {
+        "path": "/us",
+        "expected_sha256": "78aac6c9620370af4fd481d4b8f09786e6395d4b1f0fe84cc8c103ad6ea66d14",
+        "http_status": 200,
+        "bytes_observed": 1603,
+        "sha256": "78aac6c9620370af4fd481d4b8f09786e6395d4b1f0fe84cc8c103ad6ea66d14",
+        "matches_expected": true
+      },
+      {
+        "path": "/contact",
+        "expected_sha256": "78aac6c9620370af4fd481d4b8f09786e6395d4b1f0fe84cc8c103ad6ea66d14",
+        "http_status": 200,
+        "bytes_observed": 1603,
+        "sha256": "78aac6c9620370af4fd481d4b8f09786e6395d4b1f0fe84cc8c103ad6ea66d14",
+        "matches_expected": true
+      },
+      {
+        "path": "/news",
+        "expected_sha256": "78aac6c9620370af4fd481d4b8f09786e6395d4b1f0fe84cc8c103ad6ea66d14",
+        "http_status": 200,
+        "bytes_observed": 1603,
+        "sha256": "78aac6c9620370af4fd481d4b8f09786e6395d4b1f0fe84cc8c103ad6ea66d14",
+        "matches_expected": true
+      },
+      {
+        "path": "/applications",
+        "expected_sha256": "78aac6c9620370af4fd481d4b8f09786e6395d4b1f0fe84cc8c103ad6ea66d14",
+        "http_status": 200,
+        "bytes_observed": 1603,
+        "sha256": "78aac6c9620370af4fd481d4b8f09786e6395d4b1f0fe84cc8c103ad6ea66d14",
+        "matches_expected": true
+      },
+      {
+        "path": "/assets/index-uscommerce-release12-265beadacd8d.js",
+        "expected_sha256": "265beadacd8da52b45efad1f22537087db63a85904d909f3b969e2ea648b07a4",
+        "http_status": 200,
+        "bytes_observed": 253588,
+        "sha256": "265beadacd8da52b45efad1f22537087db63a85904d909f3b969e2ea648b07a4",
+        "matches_expected": true
+      },
+      {
+        "path": "/assets/index-BaRMt_G_.css",
+        "expected_sha256": "1ce344595d72a98b2ea2f25037a44a4b7465748930050ad75bfaf41de0bdf647",
+        "http_status": 200,
+        "bytes_observed": 3201,
+        "sha256": "1ce344595d72a98b2ea2f25037a44a4b7465748930050ad75bfaf41de0bdf647",
+        "matches_expected": true
+      }
+    ],
+    "original_download_link_strings_preserved": true,
+    "download_binary_hashes": "NOT TESTED BY THIS COMMAND",
+    "desktop_acceptance": "NOT TESTED BY THIS COMMAND",
+    "browser_gui": "NOT TESTED BY THIS COMMAND",
+    "paid_customer_acceptance": "NOT TESTED BY THIS COMMAND",
+    "model_request_sent": false,
+    "site_write_sent": false,
+    "commercial_ready": false
+  },
+  "browser": {
+    "checked_utc": "2026-12-17T11:32:22.857987+00:00",
+    "scope": "Fresh headless Chromium; public pages only; non-GET and model requests rejected",
+    "browser_gui": "PASS_PUBLIC_PAGE_RENDERING_ONLY",
+    "page_language_combinations_verified": 20,
+    "routes_verified": [
+      "/",
+      "/us",
+      "/contact",
+      "/news",
+      "/applications"
+    ],
+    "languages_verified": [
+      "en",
+      "tr",
+      "de",
+      "ru"
+    ],
+    "rendered_usCard_matches_reviewed_copy": {
+      "en": true,
+      "tr": true,
+      "de": true,
+      "ru": true
+    },
+    "all_12_dictionary_values_match_reviewed_source": true,
+    "unused_dictionary_keys": {
+      "appsIntro": "SOURCE_VERIFIED; zero runtime property references; not asserted visible",
+      "usIntro": "SOURCE_VERIFIED; zero runtime property references; /us uses separate availability notice"
+    },
+    "original12_links_preserved": [
+      "/downloads/US-panel-2026.11.06.12-attachments-linux-amd64-7107b16a32c7.tar.gz",
+      "/downloads/US-panel-2026.11.06.12-attachments-windows-amd64-7a826392097b.exe"
+    ],
+    "javascript_errors": [],
+    "non_get_requests_sent": 0,
+    "model_calls_sent": 0,
+    "forms_submitted": 0,
+    "account_actions": 0,
+    "initial_harness_notes": "Unsupported /apps guess and unused-key DOM assertions were corrected; initial results retained separately.",
+    "native_windows": "NOT TESTED by this public-site check",
+    "paid_customer_acceptance": "NOT TESTED by this public-site check"
+  }
+}

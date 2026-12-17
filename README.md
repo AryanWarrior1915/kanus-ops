@@ -6,8 +6,9 @@
 [Mağaza sitesindeki panel indirme sayfası](https://shop.kanus.org/pages/kanus-panel-indir)
 yayımlandı ve ana menüye bağlandı. Kullanıcının düzeltmesi doğrultusunda
 varsayılan indirmeler kanus.org'daki özgün **Version 2026.11.06.12** paketleridir.
-[Yayın kaydı](website/PUBLICATION.json), mağaza yayını ile erişim
-gerektiren kanus.org ana site dağıtımını ayrı kaydeder.
+[Yayın kaydı](website/PUBLICATION.json), mağaza yayını ile kanus.org ana site
+dağıtımını ayrı kaydeder. Özgün site için hazırlanan metin düzeltmesi canlı
+HTML/JS hash'leri ve dört dilde sayfa görüntüleme ile doğrulandı.
 
 ## Geliştirme temeli: mevcut Version 2026.11.06.12
 
@@ -21,13 +22,23 @@ Eski kamu deposundaki `.12` kaynakları alt paketleriyle geri alınıp gerçek
 masaüstü derlemesi denendi; `licensesrv` içindeki eksik `Store/Mail/Plan`
 tanımlarında durdu. [Somut kaynak/derleme bulgusu](chatgpt-satis-hazir/docs/ORIGINAL_12_RECOVERY_TR.md)
 eski arşivin güvenlik filtresi nedeniyle eksik olduğunu kendi belgesiyle gösterir.
+Özgün Linux ve Windows ikililerinin kaynak tabloları toplam 68 proje yolu
+gösterir; arşivde özgün GUI/model/ek/bağlantı dosyaları da eksiktir. Kaynak
+envanteri, yeniden üretilebilir derleme veya ticari kabul yerine geçmez.
 Yayımlanmış özgün Linux uygulaması için ayrı [sürüm/arayüz ve lisanssız işlem
 sınırı kontrolü](release/original_client_smoke.py) eklendi.
 
 Mevcut site için [noktasal ticari metin düzeltmesi](release/ORIGINAL_SITE_RELEASE_TR.md)
 özgün .12 indirmelerini korur. Site paylaşımlı Hostinger hosting'indedir;
-API VPS'sinden farklıdır. Paket GitHub yayınına eklenir, yetkili hosting dosya
-bağlantısı olmadan kanus.org kökü değiştirilmez.
+API VPS'sinden farklıdır. Paket GitHub yayınına eklenir; canlı Hostinger hesabı,
+web kökü ve yayımlanmış dosyaların kimlikleri doğrulandı. Bu doğrulama sırasında
+mevcut dosyalar tekrar yüklenmedi.
+
+[Güncel ticari denetim](chatgpt-satis-hazir/docs/COMMERCIAL_RELEASE_AUDIT_TR.md),
+iki ürünün doğrulanmamış teslim süresi cümlesinin kaldırılmasını ve açık kabul
+gereksinimlerini kaydeder. Mevcut yönetici model kanalı `unlimited=true`
+gerektirir; bu kanaldaki başarılı test, ücretli sınırlı lisansı veya kredi
+hesaplaşmasını doğrulamaz.
 
 ## Yeni kaynak paneli
 
@@ -72,6 +83,18 @@ başlatma sınırı kapalı; oturum 60 dakika, boşta kalma 10 dakika, görev pe
 tek istek token sınırı kaldırılmış değildir; doğrulanmış çıktı devamı kullanılır.
 
 ## Doğrulama
+
+Canlı site kimliklerini kontrol etmek ve yetkili bir özgün kaynak kopyasının
+asgari envanterini denetlemek için:
+
+```sh
+python3 release/verify_original_site.py
+python3 release/check_original_source.py --source-root /path/to/authorized/original-source
+```
+
+İlk komut yalnız genel HTTPS okumaları yapar. İkincisi kaynak kodunu çalıştırmaz,
+ithal etmez veya derlemez; eksik yolları ve dosya hash'lerini bildirir. Her iki
+araç da kapsamı dışındaki masaüstü/ücretli müşteri kabulünü açık bırakır.
 
 Python 3.12 ve Go 1.27.4 ile yapılan yerel regresyonda 413 testten 411'i geçti,
 ikisi eksik dış kanıt/bağımlılık nedeniyle atlandı. Bu sonuç canlı dağıtım veya

@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-16T12:55:14.503403+00:00",
+  "checked_utc": "2026-12-17T16:10:11.723890+00:00",
   "user_publication_approval_received": true,
   "download_page": {
     "url": "https://shop.kanus.org/pages/kanus-panel-indir",
@@ -24,7 +24,6 @@
   "main_site": {
     "url": "https://kanus.org",
     "new_panel_deployed": false,
-    "reason": "No connected Hostinger shared-hosting file/TUS or authenticated File Manager capability",
     "old_downloads_preserved": true,
     "root_frontend_links_still_previous_panel": false,
     "static_bundle_prepared": true,
@@ -32,7 +31,20 @@
     "hosting_type": "Shared Hostinger static/PHP hosting; historical report retained",
     "hosting_separate_from_api_vps": true,
     "original_site_correction_prepared": true,
-    "original_site_correction_scope": "Exactly12commercecopyJSONvalues; original.12downloads/UIpreserved"
+    "original_site_correction_scope": "Exactly12commercecopyJSONvalues; original.12downloads/UIpreserved",
+    "original_site_correction_published": true,
+    "original_site_correction_verified": true,
+    "publication_observed_not_reuploaded": true,
+    "hosting_account_read_verified": true,
+    "public_root_index_sha256": "78aac6c9620370af4fd481d4b8f09786e6395d4b1f0fe84cc8c103ad6ea66d14",
+    "public_js_path": "/assets/index-uscommerce-release12-265beadacd8d.js",
+    "public_js_sha256": "265beadacd8da52b45efad1f22537087db63a85904d909f3b969e2ea648b07a4",
+    "desktop_binaries_rebuilt": false,
+    "live_readback_record": "website/ORIGINAL_12_LIVE_READBACK.json",
+    "public_http_acceptance": "PASS",
+    "browser_public_page_language_combinations": 20,
+    "browser_javascript_errors": 0,
+    "site_writes_in_current_verification": 0
   },
   "shop_policies": {
     "published": false,
@@ -44,9 +56,12 @@
   "customer_message_sent": false,
   "commercial_ready": false,
   "open_acceptance": [
-    "New source EXE native Windows GUI with real license/model",
-    "Paid customer payment/webhook/license/credit settlement/email delivery",
-    "Image GPU and pricing acceptance outside current text panel scope"
+    "Exact original .12 source recovery and reproducible final desktop build",
+    "Licensed original .12 actions and final native Windows acceptance",
+    "Limited paid-license admission, reservation/settlement, duplicate prevention and balance readback",
+    "Paid customer payment/webhook/license entitlement and actual delivery",
+    "Shopify legal policies (write_legal_policies not granted)",
+    "Image GPU/pricing acceptance outside current text panel proof"
   ],
   "development_baseline": "Existing kanus.org Version 2026.11.06.12 attachments-connections",
   "product_direction_correction": {
@@ -63,5 +78,13 @@
     },
     "source_panel_drop_in_upgrade": false,
     "source_panel_default_publication": false
-  }
+  },
+  "commerce_copy_corrections": {
+    "records": 2,
+    "scope": "Removed unverified 10-minute API-key email promise only",
+    "public_product_json_verified": true,
+    "prices_skus_status_entitlements_preserved": true,
+    "credit_product_token_terms_changed": false
+  },
+  "owner_model_proof_is_paid_customer_proof": false
 }

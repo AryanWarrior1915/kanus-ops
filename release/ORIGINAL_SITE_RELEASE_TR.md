@@ -38,6 +38,7 @@ olmalıdır. Symlink yol bileşeni, üst dizine geçiş veya mevcut hedef redded
 
 ```sh
 python3 release/build_original_site.py \
+  --snapshot website/original-12-snapshot \
   --output /workspace/artifacts/kanus-original-site-release
 python3 -m unittest discover -s release -p 'test_original_site.py' -v
 ```
@@ -104,3 +105,21 @@ Kaynakları bağımsız doğrulanmamış ticari kabul alanları **OPEN** kalır.
 `PREPARED` sonucu yerel hazırlıktır; canlı yayın, nihai ticari kabul veya yeni
 EXE derlemesi iddiası değildir. Güvenilen yerel dosya sisteminde, aynı çıktı
 dizini üzerinde başka yazıcı çalışmadan hazırlanır.
+
+## Yayın sonrası doğrulama
+
+Yeni site paketi artık kanus.org üzerinde gözlenip HTML/JS hash'leriyle
+doğrulandı. `website/PUBLICATION.json` güncel kayıttır. Önceki kaynak
+kimlikleri, eski dosyaların paketteki geri dönüş ve geçmiş kanıtı olarak
+korunur; yeni canlı sürüm otomatik olarak eski kaynak yerine kabul edilmez.
+
+```sh
+python3 release/verify_original_site.py
+```
+
+Doğrulayıcı, beklenen dosyaları hash'i sabit yerel snapshot'tan türetir; kök,
+`/us`, `/contact`, `/news`, `/applications`, yeni JS ve CSS'i genel HTTPS
+üzerinden karşılaştırır. Her okuma önbellek dışı ve boyut sınırlıdır. Siteye
+yazmaz; masaüstü, ücretli müşteri veya tek istek token sınırının kaldırıldığı
+iddiasında bulunmaz. İsteğe bağlı `--report` yalnız henüz bulunmayan yerel JSON
+dosyasına yazar; mevcut rapor veya symlink üzerine yazmaz.

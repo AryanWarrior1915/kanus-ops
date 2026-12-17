@@ -36,6 +36,21 @@ tam kaynak kurtarılmış gibi sunulmadı. Gereken, özgün çalışma ağacın�
 temizlenmiş eksik kaynaklarıdır; çalışma lisansı, sunucu sırrı veya özel anahtar
 gerekli kaynak girdisi değildir.
 
+Özgün SHA256 sabit Linux ve Windows ikililerinin Go kaynak yolu tablolarında
+toplam **68 ayrı `kiyas/` kaynak yolu** gözlendi. Linux ikilisi 57, Windows
+ikilisi 60 yol içerir. Geri alınan `pinned/v12` ağacında Linux listesinin 20
+karşılığı eksiktir: bunlar arasında `gui.go`, `attachments.go`, `connections.go`,
+`mcp_http.go`, `rebuilt_*`, `panelmodel/model.go` ve
+`productcatalog/pricing.go` bulunur. Dolayısıyla yalnız `Store`/`Mail`/`Plan`
+tanımlarını tamamlamak özgün attachments derlemesini geri getirmez.
+
+Özgün ikilinin yardım çıktısında dış GUI/şablon geçersiz kılma seçeneği yoktur.
+İkili yamalanmadı, yanına yeni panel veya aracı arayüz eklenmedi. Doğru çalışma
+ağacı kurtarıldığında öncelikler, başarısız dosya/görev işlemlerinde görünür hata
+ve işlem durumunun toparlanması ile çıktı tokenı/devam durumunun doğru
+gösterilmesidir. MCP desteğinin mevcut kapsamı profil yönetimi ve yoklamadır;
+araç çalıştırma veya OAuth desteği varmış gibi sunulmaz.
+
 Sitede genel erişime açık `https://kanus.org/downloads/US-kaynak.zip` arşivi de
 16 Aralık 2026'da bağımsız indirildi: 125339 bayt, SHA256
 `4db233bfe3c5e45edfdc4aae9e06e8245708822fcddab6c92734ee84147ac74a`.
@@ -65,8 +80,18 @@ diğer JavaScript baytları korunur. Geri dönüş dosyaları pakettedir. Otomat
 yayın bu paketi ayrı ZIP olarak ekler; masaüstü sürümünü değiştirmez.
 
 Site Hostinger paylaşımlı web hosting'indedir; model/API VPS'si ayrı sistemdir.
-Bu Cloud ortamında resmî Hostinger hosting MCP istemcisi kuruldu; yerel protokol
-ve MCP kaydı doğrulandı. Hesap sahibinin OAuth girişi ve canlı hosting kaydı
-okuması tamamlanmadan dosya yükleme yetkisi doğrulanmış sayılmaz. Hazır paket
-canlı Hostinger yayını yapılmış sayılmaz. Kaynak ve ödeme/webhook/e-posta kabulü
-tamamlanmadan `commercial_ready` açılmaz.
+Bağlanan Hostinger aracıyla canlı alan adı, hesap ve web kökü okuması doğrulandı.
+Yayınlanmış yeni HTML ve JS, genel HTTPS üzerinden hazırlanmış paketin
+hash'leriyle birebir eşleşti: HTML `78aac6c9620370af4fd481d4b8f09786e6395d4b1f0fe84cc8c103ad6ea66d14`,
+JS `265beadacd8da52b45efad1f22537087db63a85904d909f3b969e2ea648b07a4`.
+Bu kontrol sırasında aynı dosyalar yeniden yüklenmedi. Kayıt
+`website/PUBLICATION.json` içindedir; site yayını yeni EXE üretildiği anlamına
+gelmez.
+
+Tam kaynak yedeğini API VPS'sinde aramak için oluşturulan görev anahtarını root
+hesabına ekleme işlemi, otomatik onay denetimince açık ve özel yetkilendirme
+gerekçesiyle reddedildi. VPS'ye anahtar eklenmedi ve bu karar başka yoldan
+aşılmadı. Kaynak ve ödeme/webhook/e-posta kabulü tamamlanmadan
+`commercial_ready` açılmaz. Özellikle mevcut `/kanus-go` köprüsü
+`unlimited=true` yönetici lisansını gerektirir; bu kanaldaki başarılı model
+testi ücretli sınırlı lisansın kabulünü veya kredi hesaplaşmasını doğrulamaz.
